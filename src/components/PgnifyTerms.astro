@@ -74,15 +74,18 @@ const { contactEmail } = Astro.props;
   <section class="legal-block" data-reveal>
     <h2>5. Optional rewarded ads</h2>
     <p>
-      A rewarded ad is an optional choice. A native earned-reward confirmation opens the selected
-      game's full review for that visit. Opening the review again later asks for another optional
-      ad; the game and its saved analysis stay on your device either way.
+      A rewarded ad is an optional choice. When the ad's native earned-reward confirmation arrives,
+      the selected game's full review unlocks and stays unlocked on that device, including after you
+      leave the review, restart the App, or analyze the game again. Each game needs one ad, once.
+      The game and its saved analysis stay on your device whether or not you watch an ad.
     </p>
     <p>
       Dismissing an ad, or an ad that fails to load, does not grant a reward. Earned rewards are
-      recorded locally as receipts, but a saved receipt does not provide permanent review access.
-      Practice positions and progress summaries use games whose reviews you have unlocked at least
-      once. Removing local data removes those receipts.
+      recorded locally as receipts. Removing the App or clearing its data removes those receipts,
+      and those reviews then need a new optional ad, unless an iOS device backup restores them.
+      Practice positions use games whose reviews you have unlocked. Progress summaries, such as the
+      accuracy trend, recurring weaknesses, errors by piece, and where errors land, use your
+      analyzed games whether or not their reviews are unlocked.
     </p>
   </section>
 
