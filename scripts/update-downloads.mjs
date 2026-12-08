@@ -281,16 +281,166 @@ async function fetchAppleDownloadTotals(configApps, credentials) {
   );
 }
 
+const samsungApi = 'https://devapi.samsungapps.com';
+const samsungDownloadMetric = 'total_unique_installs_filter';
+const samsungFirstYear = 2020;
+
+function readSamsungCredentials() {
+  const names = ['SAMSUNG_SERVICE_ACCOUNT_ID', 'SAMSUNG_PRIVATE_KEY'];
+  const supplied = names.filter((name) => process.env[name]);
+
+  if (supplied.length === 0) return null;
+
+  if (supplied.length !== names.length) {
+    const missing = names.filter((name) => !process.env[name]);
+    throw new Error(`Incomplete Galaxy Store configuration. Missing: ${missing.join(', ')}`);
+  }
+
+  let privateKey = process.env.SAMSUNG_PRIVATE_KEY.replaceAll('\\n', '\n').trim();
+  // Seller Portal's key file may hold the bare base64 key without PEM lines.
+  if (!privateKey.includes('-----BEGIN')) {
+    const body = privateKey.replace(/\s+/g, '').match(/.{1,64}/g).join('\n');
+    privateKey = `-----BEGIN PRIVATE KEY-----\n${body}\n-----END PRIVATE KEY-----`;
+  }
+
+  return { serviceAccountId: process.env.SAMSUNG_SERVICE_ACCOUNT_ID.trim(), privateKey };
+}
+
+function createSamsungJwt(credentials) {
+  const now = Math.floor(Date.now() / 1_000);
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({ iss: credentials.serviceAccountId, scopes: ['gss'], iat: now, exp: now + 1_200 })
+  ).toString('base64url');
+  const unsignedToken = `${header}.${payload}`;
+  const signature = sign('sha256', Buffer.from(unsignedToken), credentials.privateKey).toString('base64url');
+
+  return `${unsignedToken}.${signature}`;
+}
+
+async function samsungRequest(path, { token, serviceAccountId, body }) {
+  const response = await fetch(`${samsungApi}${path}`, {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/json',
+      ...(serviceAccountId ? { 'service-account-id': serviceAccountId } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const text = await response.text();
+
+  if (!response.ok) {
+    throw new Error(`Galaxy Store returned HTTP ${response.status} for ${path}: ${text.slice(0, 300)}`);
+  }
+
+  return JSON.parse(text);
+}
+
+/** Calendar-year periods from [firstYear] through [end] (a yyyy-MM-dd day), so no single period is longer than a year. */
+export function samsungPeriods(firstYear, end) {
+  const lastYear = Number(end.slice(0, 4));
+  const periods = [];
+  for (let year = firstYear; year <= lastYear; year += 1) {
+    periods.push({ startDate: `${year}-01-01`, endDate: year === lastYear ? end : `${year}-12-31` });
+  }
+  return periods;
+}
+
+const metricNumber = (metric) => {
+  if (typeof metric === 'number') return metric;
+  if (metric && typeof metric.value === 'number') return metric.value;
+  if (metric && typeof metric.value === 'string' && metric.value.trim() !== '') return Number(metric.value);
+  return null;
+};
+
+/**
+ * Galaxy Store downloads per app from a GSS sellerMetric response: { contentId: { name, downloads } }, summed over
+ * every period. Samsung keys each app by its 12-digit content ID; names come from the content metadata when present.
+ */
+export function parseSamsungSellerMetric(response) {
+  const apps = {};
+  const entry = (contentId) => (apps[contentId] ??= { name: null, downloads: 0 });
+
+  const visit = (node) => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (!node || typeof node !== 'object') return;
+
+    const ownId = node.contentId ?? node.content_id ?? node.content;
+    const ownName = node.content_name ?? node.contentName;
+    if (typeof ownId === 'string' && /^\d{12}$/.test(ownId)) {
+      if (typeof ownName === 'string') entry(ownId).name = ownName;
+      const downloads = metricNumber(node[samsungDownloadMetric]);
+      if (downloads !== null) entry(ownId).downloads += downloads;
+    }
+
+    for (const [key, value] of Object.entries(node)) {
+      if (/^\d{12}$/.test(key) && value && typeof value === 'object') {
+        const downloads = metricNumber(value[samsungDownloadMetric]);
+        if (downloads !== null) entry(key).downloads += downloads;
+        const name = value.content_name ?? value.contentName;
+        if (typeof name === 'string') entry(key).name = name;
+      }
+      visit(value);
+    }
+  };
+
+  visit(response?.data ?? response);
+  return apps;
+}
+
+/** Galaxy Store downloads keyed by Galaxy content ID, for the apps that have one in the config. */
+async function fetchSamsungDownloadTotals(configApps, credentials) {
+  const tokenResponse = await samsungRequest('/auth/accessToken', { token: createSamsungJwt(credentials) });
+  const accessToken = tokenResponse?.createdItem?.accessToken;
+  if (!accessToken) throw new Error('Galaxy Store did not return an access token');
+
+  const yesterday = dateKey(new Date(Date.now() - 24 * 60 * 60 * 1_000));
+  const response = await samsungRequest('/gss/query/sellerMetric', {
+    token: accessToken,
+    serviceAccountId: credentials.serviceAccountId,
+    body: {
+      metricIds: [samsungDownloadMetric],
+      periods: samsungPeriods(samsungFirstYear, yesterday),
+      getDailyMetric: false,
+      getBreakdownsByFilter: false,
+      noContentMetadata: false,
+      filters: {},
+      trendAggregation: 'month'
+    }
+  });
+  const found = parseSamsungSellerMetric(response);
+  const listing = Object.entries(found)
+    .map(([contentId, { name, downloads }]) => `${contentId} ${name ?? '(no name)'} = ${downloads}`)
+    .join('; ');
+  console.log(`Galaxy Store apps found: ${listing || 'none'}`);
+  if (!listing) {
+    console.log(`Galaxy Store response shape: ${JSON.stringify(response).slice(0, 1_500)}`);
+  }
+
+  const totals = {};
+  for (const app of configApps) {
+    if (!app.galaxyStoreContentId) continue;
+    const match = found[app.galaxyStoreContentId];
+    if (match) totals[app.galaxyStoreContentId] = Math.max(0, Math.floor(match.downloads));
+    else warn(`${app.slug}: Galaxy Store content ${app.galaxyStoreContentId} was not in Samsung's statistics`);
+  }
+  return totals;
+}
+
 /**
  * One app's counts for the site. [googlePlay] and [appStore] are this run's figures, null when that store couldn't be
  * read: the previous figure stays then, so one failing store never wipes or blocks the others. Google Play only goes
- * up (its page shows a floor such as "10K+"). Galaxy Store doesn't publish download counts, so [app.galaxyStoreDownloads]
- * is a figure copied by hand from Seller Portal statistics, if set.
+ * up (its page shows a floor such as "10K+"). [galaxyStore] comes from Samsung's statistics API for an app with a
+ * [app.galaxyStoreContentId]; an app without one can carry a figure copied by hand from Seller Portal in
+ * [app.galaxyStoreDownloads].
  */
-export function nextAppCount({ app, previous = {}, googlePlay, appStore, checkedAt }) {
+export function nextAppCount({ app, previous = {}, googlePlay, appStore, galaxyStore = null, checkedAt }) {
   const googlePlayMinimum = Math.max(previous.googlePlayMinimum ?? 0, googlePlay ?? 0);
   const appStoreDownloads = app.appleId ? (appStore ?? previous.appStoreDownloads ?? null) : null;
-  const galaxyStoreDownloads = app.galaxyStoreDownloads ?? null;
+  const galaxyStoreDownloads = app.galaxyStoreContentId
+    ? (galaxyStore ?? previous.galaxyStoreDownloads ?? null)
+    : (app.galaxyStoreDownloads ?? null);
   const combinedMinimum = googlePlayMinimum + (appStoreDownloads ?? 0) + (galaxyStoreDownloads ?? 0);
   const changed =
     googlePlayMinimum !== previous.googlePlayMinimum ||
@@ -325,6 +475,15 @@ async function main() {
     warn(`App Store counts were not updated, the last ones are kept: ${error.message}`);
   }
 
+  // Galaxy Store figures come from Samsung's GSS statistics; if they fail, the last ones are kept.
+  let samsungTotals = null;
+  try {
+    const credentials = readSamsungCredentials();
+    samsungTotals = credentials ? await fetchSamsungDownloadTotals(config.apps, credentials) : null;
+  } catch (error) {
+    warn(`Galaxy Store counts were not updated, the last ones are kept: ${error.message}`);
+  }
+
   for (const app of config.apps) {
     let googlePlay = null;
     try {
@@ -338,6 +497,7 @@ async function main() {
       previous: previousCounts[app.slug],
       googlePlay,
       appStore: appleTotals?.[app.appleId] ?? null,
+      galaxyStore: samsungTotals?.[app.galaxyStoreContentId] ?? null,
       checkedAt
     });
     nextCounts[app.slug] = count;
