@@ -39,10 +39,10 @@ const googlePrivacyUrl = 'https://policies.google.com/privacy';
 const officialUsaJobsUrl = 'https://www.usajobs.gov/';
 ---
 
-<BaseLayout title={`${app.name} Privacy Policy | Restart Apps`} description={`Privacy Policy for ${app.name}.`}>
+<BaseLayout app={app} title={`${app.name} Privacy Policy | Restart Apps`} description={`Privacy Policy for ${app.name}.`}>
   <main class="main">
     <section class="section legal-page">
-      <div class="section-header page-hero hero-surface" data-reveal>
+      <div class="section-header page-hero hero-surface">
         <p class="eyebrow">{app.name}</p>
         <h1>Privacy Policy</h1>
         <p class="legal-updated">Effective date: {effectiveDate}</p>
@@ -61,7 +61,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
           <NycJobsPrivacy contactEmail={contactEmail} />
         ) : isUsaJobs ? (
           <div class="legal-content">
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Overview</h2>
               <p>
                 This Privacy Policy explains how the USAJobs mobile application ("App", "Service",
@@ -80,7 +80,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Information You Choose to Store</h2>
               <p>
                 The App stores information needed for app features to work. This may include saved
@@ -96,7 +96,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Sign-In and Firebase</h2>
               <p>
                 If you choose to sign in, the App uses Google Sign-In or Sign in with Apple with
@@ -112,7 +112,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Job Search and Alerts</h2>
               <p>
                 When you search for jobs, apply filters, open job details, or create alerts, the
@@ -128,7 +128,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Permissions</h2>
               <p>
                 <b>Notifications:</b> If you grant notification permission, the App can send job
@@ -146,7 +146,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Analytics and Crash Reports</h2>
               <p>
                 The App uses Firebase Analytics and Firebase Crashlytics to understand app usage and
@@ -157,7 +157,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Advertising and Google AdMob</h2>
               <p>
                 The App may include advertising features through Google AdMob. Google and its
@@ -173,7 +173,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>How We Use Information</h2>
               <ul>
                 <li>Retrieve and display job listings and job details from USAJOBS.</li>
@@ -186,7 +186,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Data Sharing and Third Parties</h2>
               <p>We do not sell your personal information.</p>
               <p>
@@ -202,7 +202,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Storage and Retention</h2>
               <p>
                 Saved jobs, search history, filters, onboarding status, alert settings, notification
@@ -221,7 +221,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Account Deletion</h2>
               <p>
                 You can delete your account from Settings in the App. This removes your Firebase
@@ -237,7 +237,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Your Choices</h2>
               <ul>
                 <li>You can use guest mode instead of signing in.</li>
@@ -249,7 +249,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>External Services and Official Sources</h2>
               <p>
                 Federal job listings and related details shown in the App are sourced from USAJOBS
@@ -258,7 +258,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Children's Privacy</h2>
               <p>
                 The App is not directed to children under 13, and we do not knowingly collect
@@ -266,7 +266,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Security</h2>
               <p>
                 We use commercially reasonable measures provided by mobile operating systems and the
@@ -276,7 +276,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Changes and Contact</h2>
               <p>
                 We may update this Privacy Policy from time to time. When we do, we will update the
@@ -291,7 +291,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
           </div>
         ) : (
           <div class="legal-content">
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Overview</h2>
               <p>
                 This Privacy Policy describes our policies and procedures on the collection, use,
@@ -313,7 +313,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               }
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Information We Do Not Require</h2>
               <p>
                 {app.name} does not require you to create an account or provide personal
@@ -324,7 +324,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
 
             {
               isGsaPerDiem ? (
-                <section class="legal-block" data-reveal>
+                <section class="legal-block">
                   <h2>Information We Collect and Use</h2>
                   <p>
                     The App may store preferences such as favorited locations and generated report
@@ -334,7 +334,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
                   </p>
                 </section>
               ) : (
-                <section class="legal-block" data-reveal>
+                <section class="legal-block">
                   <h2>Location Data</h2>
                   <p>
                     With your explicit permission, the App may access your device's location data,
@@ -354,7 +354,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               )
             }
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Usage Data and Advertising</h2>
               <p>
                 The App uses Google AdMob to display advertisements. AdMob may collect Usage Data,
@@ -372,7 +372,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Firebase Analytics</h2>
               <p>
                 The App may use Firebase Analytics to understand app usage, improve features, and
@@ -381,7 +381,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Permissions Required</h2>
               <p>
                 <b>Internet:</b> Used to fetch {isGsaPerDiem ? 'the latest per diem rate data' : 'third-party data such as ISS location, astronaut information, map data'} and advertising content.
@@ -405,7 +405,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               )}
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Third-Party Libraries and Services</h2>
               <p>The App uses third-party libraries and services to provide functionality, including:</p>
               <ul>
@@ -423,7 +423,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Your Choices</h2>
               <ul>
                 {!isGsaPerDiem && <li>You can enable or disable location permissions through device settings.</li>}
@@ -433,7 +433,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Data Security</h2>
               <p>
                 We value your trust and use commercially acceptable means of protecting information.
@@ -442,7 +442,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Children's Privacy</h2>
               <p>
                 This Service does not address anyone under the age of 13. We do not knowingly
@@ -450,7 +450,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Changes and Contact</h2>
               <p>
                 We may update this Privacy Policy from time to time. Changes are effective after

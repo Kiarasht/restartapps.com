@@ -1,77 +1,47 @@
 /*
- * Restart Apps design system, matching Pgnify's in-app "premium" language:
- * a midnight canvas, gold actions, 24px cards with soft outlines, gradient icon chips,
- * and hero surfaces with a faint corner chessboard and gold and magenta glows.
- * Values mirror Pgnify's PremiumVisuals.kt and PlayerDetailComponents.kt.
+ * Restart Apps design system, "Showcase": a near-black canvas, soft panels with hairline borders, gold actions,
+ * and glows in each app's own colour (--app and --app-deep, set per app page and per tile from src/data/apps.ts).
+ * The site is dark only.
  */
 :root {
-  color-scheme: light;
-  /* Canvas, text and surfaces (Pgnify premiumPalette, light) */
-  --top: #f9fbff;
-  --bottom: #e6effc;
-  --ink: #132d4a;
-  --muted: #486079;
-  --card: #ffffff;
-  --outline: #bdcddf;
-  --accent: #8c5900;
-  --header: rgba(249, 251, 255, 0.82);
-  --shadow: 0 18px 44px rgba(19, 45, 74, 0.12);
-  --card-shadow: 0 2px 10px rgba(19, 45, 74, 0.06);
+  color-scheme: dark;
+  --bg: #07090f;
+  --panel: #0f141f;
+  --panel-raised: #141a27;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f4f6fb;
+  --muted: #9aa4b6;
+  --soft: #c3cada;
+  --gold: #f5b83d;
+  --gold-ink: #1b1404;
+  /* Pages that aren't about one app use the studio's gold and violet. */
+  --app: #f5b83d;
+  --app-deep: #3b1d6e;
 
-  /* Shared across themes */
-  --action: #ffd36b;
-  --action-ink: #172a42;
-  --gold-badge: linear-gradient(135deg, #ffe08a, #ffb547);
-  --hero: linear-gradient(135deg, #0d1838 0%, #1f3a8a 58%, #5b2a86 100%);
-  --hero-ink: #f6f8ff;
-  --hero-muted: #c9d6ea;
-  --practice: linear-gradient(135deg, #7c3aed, #db2777);
-  --accuracy: linear-gradient(135deg, #0ea5e9, #14b8a6);
-  --weakness: linear-gradient(135deg, #dc2626, #f97316);
-  --about: linear-gradient(135deg, #0284c7, #6366f1);
-  --frame: #0b1424;
-
-  --radius-card: 24px;
-  --radius-hero: 32px;
-  --radius-tile: 20px;
-  --page: min(1120px, calc(100% - 32px));
+  --page: min(1200px, calc(100% - 40px));
+  --radius: 28px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  font-family:
-    "SF Pro Text", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    /* Pgnify premiumPalette, dark */
-    --top: #111b2d;
-    --bottom: #123b65;
-    --ink: #f6f8ff;
-    --muted: #bdcce0;
-    --card: #1b304b;
-    --outline: #48607d;
-    --accent: #ffd36b;
-    --header: rgba(17, 27, 45, 0.78);
-    --shadow: 0 22px 54px rgba(3, 8, 18, 0.5);
-    --card-shadow: 0 2px 12px rgba(3, 8, 18, 0.28);
-  }
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 * {
   box-sizing: border-box;
+  /* A lighter --app for text on dark. Set on every element so it follows the app colour a page or tile sets. */
+  --app-text: color-mix(in srgb, var(--app) 72%, white);
 }
 
+/* "See the apps" and other in-page links glide instead of jumping; people who turn off motion still jump. */
 html {
   scroll-behavior: smooth;
-  background: var(--top);
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  background: linear-gradient(180deg, var(--top), var(--bottom)) fixed;
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -86,18 +56,14 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 h1,
 h2,
 h3 {
-  font-family:
-    "SF Pro Display", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
   font-weight: 800;
   letter-spacing: -0.03em;
-  overflow-wrap: normal;
-  word-break: normal;
 }
 
 p {
@@ -105,7 +71,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--action);
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -115,7 +81,8 @@ p {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  /* The hero glow reaches past the sides; clip it without making a scroll container (the header stays sticky). */
+  overflow-x: clip;
 }
 
 .site-shell > main {
@@ -128,8 +95,8 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
-  background: var(--header);
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.72);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
 }
@@ -148,27 +115,23 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  box-shadow: 0 6px 16px rgba(13, 24, 56, 0.28);
+  width: 30px;
+  height: 30px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 0.95rem;
-  font-weight: 650;
 }
 
 .nav-links a {
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 14px;
   border-radius: 999px;
   display: inline-flex;
@@ -181,227 +144,82 @@ p {
 
 .nav-links a:hover {
   color: var(--ink);
-  background: color-mix(in srgb, var(--outline) 22%, transparent);
 }
 
 .nav-links a[aria-current='page'] {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .main {
   width: var(--page);
   margin: 0 auto;
-  padding-top: 28px;
 }
 
-/* Type */
+/* Shared pieces */
 
 .eyebrow {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--accent);
+  color: var(--app-text);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* The short colour bar from Pgnify's section headers and store screenshots. */
 .eyebrow::before {
-  content: "";
+  content: '';
   flex: none;
-  width: 22px;
+  width: 20px;
   height: 3px;
   border-radius: 999px;
   background: currentColor;
-  transform-origin: left center;
-  animation: line-grow 800ms ease-out both;
 }
 
-.accent-word {
-  color: var(--accent);
-}
-
-.headline {
-  animation: headline-rise 850ms var(--ease) both;
-}
-
-/* Hero surfaces: Pgnify's heroBackdrop (gradient, corner chessboard, gold and magenta glows). */
-
-.hero-surface {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: var(--radius-hero);
-  background: var(--hero);
-  color: var(--hero-ink);
-  box-shadow: var(--shadow);
-  --accent: var(--action);
-}
-
-.hero-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: conic-gradient(
-    rgba(255, 255, 255, 0.11) 0 25%,
-    transparent 0 50%,
-    rgba(255, 255, 255, 0.11) 0 75%,
-    transparent 0
-  );
-  background-size: 44px 44px;
-  -webkit-mask-image:
-    radial-gradient(circle 380px at 100% 0, #000, transparent),
-    radial-gradient(circle 300px at 0 100%, #000, transparent);
-  mask-image:
-    radial-gradient(circle 380px at 100% 0, #000, transparent),
-    radial-gradient(circle 300px at 0 100%, #000, transparent);
-}
-
-.hero-surface::after {
-  content: "";
-  position: absolute;
-  inset: -80px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle 360px at 72% 32%, rgba(255, 211, 107, 0.2), transparent),
-    radial-gradient(circle 520px at calc(100% - 80px) calc(100% - 80px), rgba(224, 64, 251, 0.28), transparent);
-  animation: glow-breathe 9s ease-in-out infinite alternate;
-}
-
-.hero-surface p:not(.eyebrow) {
-  color: var(--hero-muted);
-}
-
-/* Gold-to-violet-to-teal "move path" from the store screenshots. */
-.move-path {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.move-path path {
-  fill: none;
-  stroke: url(#move-path-gradient);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-  opacity: 0.6;
-  filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.55));
-  animation: path-draw 2.4s var(--ease) 300ms forwards;
-}
-
-/* Home hero */
-
-.hero {
-  min-height: min(720px, calc(100vh - 120px));
-  padding: clamp(36px, 6vw, 72px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-  gap: 40px;
-  align-items: center;
-}
-
-.hero h1 {
-  max-width: 720px;
+.chip {
+  display: inline-block;
   margin: 0;
-  font-size: clamp(3.2rem, 7vw, 6.2rem);
-  line-height: 0.94;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
-.hero-copy {
-  max-width: 600px;
-  margin: 22px 0 0;
-  font-size: clamp(1.08rem, 1.6vw, 1.26rem);
-  line-height: 1.7;
+.count {
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--app-text);
+  background: color-mix(in srgb, var(--app) 15%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-/* Rating-tile metrics: gradient, corner circle, small label over a big value. */
+.app-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
 
-.hero-metrics {
+/* Buttons: gold for the main action, outlined for the rest. */
+
+.hero-actions {
   margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.metric {
-  position: relative;
-  overflow: hidden;
-  min-width: 140px;
-  padding: 14px 18px 16px;
-  border-radius: var(--radius-tile);
-  background: var(--accuracy);
-  color: #fff;
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 6px;
-  box-shadow: 0 12px 26px rgba(3, 8, 18, 0.22);
-}
-
-.metric::after {
-  content: "";
-  position: absolute;
-  top: -26px;
-  right: -26px;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.metric + .metric {
-  background: var(--practice);
-}
-
-.metric.is-live {
-  background: var(--accuracy);
-}
-
-.metric.is-soon,
-.metric.is-new {
-  background: var(--gold-badge);
-  color: var(--action-ink);
-}
-
-.metric strong {
-  display: block;
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.metric span {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0.86;
-}
-
-/* Buttons: Pgnify's ActionButton (gold, navy label) and an outlined companion. */
-
-.hero-actions {
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .button {
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 22px;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -409,128 +227,404 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-weight: 750;
-  text-decoration: none;
+  font-weight: 700;
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease,
-    border-color 160ms ease,
-    background 160ms ease;
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease;
 }
 
 .button:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .button.primary {
-  background: var(--action);
-  color: var(--action-ink);
-  box-shadow: 0 10px 24px rgba(255, 211, 107, 0.24);
-}
-
-.button.primary:hover {
-  box-shadow: 0 14px 30px rgba(255, 211, 107, 0.36);
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: 0 10px 30px rgba(245, 184, 61, 0.3);
 }
 
 .button.secondary {
-  border-color: color-mix(in srgb, var(--outline) 70%, transparent);
-  background: var(--card);
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--ink);
 }
 
 .button.secondary:hover {
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--app) 70%, transparent);
 }
 
-.hero-surface .button.secondary {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--hero-ink);
+/* A screenshot that is still loading fades in when it arrives instead of popping in (BaseLayout's script marks it
+   pending). Screenshots the browser already has never fade. */
+img.shot {
+  transition: opacity 500ms var(--ease);
 }
 
-.hero-surface .button.secondary:hover {
-  border-color: var(--action);
-  background: rgba(255, 255, 255, 0.14);
-}
-
-/* Phones */
-
-.showcase {
-  position: relative;
-  min-height: 540px;
-  perspective: 1100px;
-}
-
-.phone-stack {
-  position: absolute;
-  inset: 0;
-}
-
-.phone-shot {
-  position: relative;
-  overflow: hidden;
-  border: 7px solid var(--frame);
-  border-radius: 34px;
-  background: var(--frame);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 26px 60px rgba(3, 8, 18, 0.45);
-}
-
-.phone-shot {
-  position: absolute;
-  width: min(48%, 240px);
-  will-change: transform;
-}
-
-.phone-shot img {
-  width: 100%;
-  /*
-   * Every app's screenshots are the App Store iPhone shape (990 × 2151, also the img's width and height), so the
-   * frame has its final height before the image arrives instead of growing when it loads.
-   */
-  aspect-ratio: auto 990 / 2151;
-  height: auto;
-  object-fit: cover;
-  border-radius: 27px;
-}
-
-/* Screenshots fade in once loaded instead of popping in (the script in BaseLayout marks them). */
-.js .phone-shot img {
+img.shot.pending {
   opacity: 0;
-  transition: opacity 450ms var(--ease);
 }
 
-.js .phone-shot img.is-loaded {
-  opacity: 1;
+img.shot.instant {
+  transition: none;
 }
 
-.phone-shot.first {
-  left: 2%;
-  top: 9%;
-  transform: rotate(-6deg);
-  animation: phone-float-first 7.5s ease-in-out infinite;
+/* Glow panels: the dark rounded surface every page hero uses, lit in the page's app colour. */
+
+.hero-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(70% 90% at 88% 20%, color-mix(in srgb, var(--app) 26%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 10% 110%, color-mix(in srgb, var(--app-deep) 70%, transparent), transparent 70%),
+    var(--panel);
 }
 
-.phone-shot.second {
-  right: 2%;
-  top: 0;
-  transform: rotate(7deg);
-  animation: phone-float-second 8s ease-in-out 650ms infinite;
+.hero-surface p:not(.eyebrow) {
+  color: var(--soft);
 }
 
-.phone-shot.third {
-  left: 27%;
-  bottom: 0;
-  z-index: 1;
-  transform: rotate(0deg);
-  animation: phone-float-third 8.5s ease-in-out 300ms infinite;
+/* Home: hero */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 90px 0 56px;
+  text-align: center;
 }
 
-/* Sections */
+.hero-glow {
+  position: absolute;
+  inset: -160px -20vw auto;
+  height: 640px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 55% at 30% 40%, rgba(124, 58, 237, 0.35), transparent 70%),
+    radial-gradient(35% 50% at 70% 35%, rgba(245, 184, 61, 0.22), transparent 70%),
+    radial-gradient(30% 45% at 50% 70%, rgba(56, 189, 248, 0.18), transparent 70%);
+  filter: blur(10px);
+}
+
+.hero h1 {
+  max-width: 15ch;
+  margin: 26px auto 0;
+  font-size: clamp(2.8rem, 7.4vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+/* The gradient is clipped to the text's box, and the tight letter spacing lets the last letter overhang it. A little
+   padding, given back as negative margin, widens the painted area without moving anything. */
+.gradient-word {
+  padding: 0 0.1em 0.1em 0;
+  margin-right: -0.1em;
+  background: linear-gradient(90deg, #ffe08a, #f5b83d 40%, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lede {
+  max-width: 54ch;
+  margin: 24px auto 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.hero .hero-actions {
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* Home: a moving strip of every app's screenshots. Spacing sits on each image, not as a gap, so one copy is exactly
+   half the track and the loop never jumps. */
+
+.strip {
+  overflow: hidden;
+  padding: 20px 0 80px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 90s linear infinite;
+}
+
+.track img {
+  width: 210px;
+  margin-right: 22px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.track img:nth-child(even) {
+  margin-top: 48px;
+}
+
+/* Home: bento grid. The most downloaded app gets the big tile, the next two the wide tiles, the rest follow. */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 96px;
+  scroll-margin-top: 92px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  padding: 26px 26px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 120%, color-mix(in srgb, var(--app) 34%, transparent), transparent 70%),
+    var(--panel);
+  transition:
+    border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.tile:hover {
+  border-color: color-mix(in srgb, var(--app) 60%, transparent);
+  transform: translateY(-3px);
+}
+
+.tile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tile .app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+}
+
+.tile h3 {
+  margin: 18px 0 0;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.tile p {
+  margin: 6px 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tile .plat {
+  margin-top: 10px;
+  color: var(--app-text);
+  font-size: 0.82rem;
+}
+
+/* Whole screenshots under the text, lined up along the bottom of each row. Narrow tiles show one, wide tiles three. */
+.shots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.shots img {
+  width: min(220px, 74%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 450ms var(--ease);
+}
+
+.shots img:not(:first-child) {
+  display: none;
+}
+
+.tile:hover .shots img {
+  transform: translateY(-6px);
+}
+
+.tile:hover .shots img:nth-child(2) {
+  transition-delay: 40ms;
+}
+
+.tile:hover .shots img:nth-child(3) {
+  transition-delay: 80ms;
+}
+
+.tile.wide {
+  grid-column: span 3;
+}
+
+.tile.wide .shots img {
+  display: block;
+  width: calc((100% - 28px) / 3);
+  max-width: 190px;
+}
+
+.tile.feature {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 560px;
+  padding: 44px;
+  background:
+    radial-gradient(70% 90% at 85% 50%, color-mix(in srgb, var(--app) 38%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 15% 100%, color-mix(in srgb, var(--app) 16%, transparent), transparent 70%),
+    linear-gradient(135deg, #0b1220, color-mix(in srgb, var(--app-deep) 80%, #0b1220));
+}
+
+.tile.feature .app-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 17px;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--app);
+  color: #08111f;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tile.feature h2 {
+  margin: 22px 0 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.tile.feature p {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: 1.02rem;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.store {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Two fanned phones, used by the home feature tile and each app page's hero. */
+.fan {
+  position: relative;
+  min-height: 460px;
+}
+
+.fan img {
+  position: absolute;
+  width: 46%;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
+}
+
+.fan img:first-child {
+  left: 12%;
+  top: 4%;
+  rotate: -5deg;
+  z-index: 2;
+}
+
+.fan img:nth-child(2) {
+  right: 6%;
+  top: 14%;
+  rotate: 5deg;
+}
+
+/* App pages */
+
+.app-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+  min-height: 580px;
+  padding: 44px;
+  background:
+    radial-gradient(70% 90% at 85% 50%, color-mix(in srgb, var(--app) 38%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 15% 100%, color-mix(in srgb, var(--app) 16%, transparent), transparent 70%),
+    linear-gradient(135deg, #0b1220, color-mix(in srgb, var(--app-deep) 80%, #0b1220));
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.app-hero .app-icon {
+  margin-bottom: 22px;
+}
+
+.app-hero h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.detail-copy {
+  max-width: 48ch;
+  margin: 18px 0 0;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.facts .chip {
+  font-size: 0.84rem;
+}
+
+.app-hero .fan {
+  min-height: 0;
+}
 
 .section {
-  padding: 72px 0 24px;
+  padding: 72px 0 0;
 }
 
 .section:last-child {
@@ -539,195 +633,35 @@ p {
 
 .section-header {
   max-width: 720px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .section-header h2 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.02;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  line-height: 1.05;
 }
 
-.section-header p:not(.eyebrow) {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 1.06rem;
-  line-height: 1.7;
-}
-
-.contact-email {
-  font-size: 1.12rem;
-  font-weight: 800;
-}
-
-.contact-email a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-/* Cards: Pgnify's CoachCard. */
-
-.card,
-.app-card,
-.feature-list li,
-.legal-block {
-  border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
-  border-radius: var(--radius-card);
-  background: var(--card);
-  box-shadow: var(--card-shadow);
-}
-
-.app-grid {
+.screens {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80% 60% at 50% 110%, color-mix(in srgb, var(--app) 26%, transparent), transparent 70%),
+    var(--panel);
 }
 
-.app-card {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transition:
-    translate 240ms var(--ease),
-    border-color 240ms ease,
-    box-shadow 240ms ease;
+.screens img {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
-
-.app-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-  translate: 0 -4px;
-  box-shadow: var(--shadow);
-}
-
-.app-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.app-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  object-fit: cover;
-  box-shadow:
-    0 0 0 1px rgba(255, 211, 107, 0.55),
-    0 10px 24px rgba(3, 8, 18, 0.25);
-  transition: transform 240ms var(--ease);
-}
-
-.app-card:hover .app-icon {
-  transform: scale(1.05) rotate(-2deg);
-}
-
-.app-card .eyebrow {
-  margin-bottom: 8px;
-}
-
-.app-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.36rem;
-  line-height: 1.15;
-}
-
-.app-card p:not(.eyebrow) {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.app-card .pill-row {
-  margin-top: auto;
-}
-
-/* The gold title badge (GM, IM…) from Pgnify's player cards, used for status. */
-.badge {
-  flex: none;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--gold-badge);
-  color: var(--action-ink);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.badge.is-live {
-  background: var(--accuracy);
-  color: #fff;
-}
-
-.badge.is-new {
-  background: var(--practice);
-  color: #fff;
-}
-
-.pill-row {
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pill {
-  padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--outline) 16%, transparent);
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.hero-surface .pill {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--hero-ink);
-}
-
-/* App detail */
-
-.detail-hero {
-  padding: clamp(36px, 6vw, 72px);
-  display: grid;
-  /* Same columns as the home hero, so the phones match its size and spacing. */
-  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-  gap: 40px;
-  align-items: center;
-}
-
-.detail-title-row {
-  margin-bottom: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-
-.detail-title-row .app-icon {
-  width: 84px;
-  height: 84px;
-  border-radius: 20px;
-}
-
-.detail-hero h1 {
-  margin: 0;
-  font-size: clamp(2.3rem, 4.4vw, 3.9rem);
-  line-height: 1;
-}
-
-.detail-copy {
-  margin: 0;
-  font-size: 1.1rem;
-  line-height: 1.75;
-}
-
-/* Feature cards with a gradient icon chip, like Pgnify's section headers. */
 
 .feature-list {
   margin: 0;
@@ -740,117 +674,125 @@ p {
 }
 
 .feature-list li {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color: var(--ink);
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  color: var(--soft);
   line-height: 1.65;
   counter-increment: feature;
-  transition:
-    translate 220ms var(--ease),
-    box-shadow 220ms ease;
 }
 
 .feature-list li::before {
   content: counter(feature);
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
+  margin-bottom: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  background: var(--practice);
-  color: #fff;
+  background: color-mix(in srgb, var(--app) 18%, transparent);
+  color: var(--app-text);
   font-weight: 800;
-  box-shadow: 0 8px 18px rgba(3, 8, 18, 0.2);
 }
 
-.feature-list li:nth-child(4n + 2)::before {
-  background: var(--accuracy);
-}
-
-.feature-list li:nth-child(4n + 3)::before {
-  background: var(--weakness);
-}
-
-.feature-list li:nth-child(4n + 4)::before {
-  background: var(--about);
-}
-
-.feature-list li:hover {
-  translate: 0 -3px;
-  box-shadow: var(--shadow);
-}
-
-.legal-link-row {
+.policy-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* Legal and support pages */
+/* Support, account deletion and legal pages */
 
 .legal-page {
   max-width: 860px;
   margin: 0 auto;
+  padding-top: 40px;
 }
 
 .page-hero {
   max-width: none;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   padding: clamp(28px, 5vw, 48px);
 }
 
 .page-hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .page-hero p:not(.eyebrow) {
-  margin: 14px 0 0;
+  max-width: 62ch;
+  margin: 16px 0 0;
   font-size: 1.06rem;
   line-height: 1.7;
 }
 
-.page-hero .contact-email a {
-  color: var(--action);
+.contact-email {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.contact-email a {
+  color: var(--app-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .page-hero p.legal-updated {
-  margin: 16px 0 0;
   display: inline-flex;
-  padding: 6px 12px;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 0.9rem;
-  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .legal-content {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .legal-block {
-  padding: clamp(20px, 3vw, 28px);
-  color: var(--ink);
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--soft);
   line-height: 1.7;
 }
 
 .legal-block h2 {
   margin: 0 0 12px;
-  font-size: 1.24rem;
+  color: var(--ink);
+  font-size: 1.2rem;
   letter-spacing: -0.015em;
+}
+
+.legal-block h3 {
+  margin: 18px 0 8px;
+  color: var(--ink);
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
 }
 
 .legal-block p {
   margin: 0 0 12px;
-  color: color-mix(in srgb, var(--ink) 86%, var(--muted));
 }
 
 .legal-block p:last-child {
   margin-bottom: 0;
+}
+
+.legal-block b,
+.legal-block strong {
+  color: var(--ink);
 }
 
 .legal-block ul,
@@ -869,14 +811,13 @@ p {
 }
 
 .legal-block li::marker {
-  color: var(--accent);
+  color: var(--app-text);
   font-weight: 800;
 }
 
-/* Inline links read like Pgnify's linkified text: accent, underlined, semibold. */
 .legal-block a:not(.button) {
-  color: var(--accent);
-  font-weight: 650;
+  color: var(--app-text);
+  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -886,32 +827,14 @@ p {
   text-decoration-thickness: 2px;
 }
 
-/* Reveal */
-
-/* Only hidden once scripts run, so the content never stays invisible without them. */
-.js [data-reveal] {
-  --reveal-delay: 0ms;
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 700ms ease var(--reveal-delay),
-    transform 700ms var(--ease) var(--reveal-delay);
-}
-
-.js [data-reveal].is-visible,
-.reduce-motion [data-reveal] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Footer */
 
 .site-footer {
   margin-top: 24px;
-  padding: 28px 0;
-  border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+  padding: 30px 0 44px;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
 }
 
 .footer-inner {
@@ -924,61 +847,68 @@ p {
   flex-wrap: wrap;
 }
 
-.footer-brand {
-  font-weight: 650;
+.footer-brand .brand-mark {
+  width: 22px;
+  height: 22px;
 }
 
-.footer-brand .brand-mark {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+.footer-brand {
+  font-weight: 600;
 }
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
-  font-weight: 700;
+  gap: 20px;
 }
 
 .footer-links a:hover {
-  color: var(--accent);
+  color: var(--ink);
+}
+
+/* Smaller screens */
+
+/* Two tiles a row once three would squeeze the longest app name onto two lines. */
+@media (max-width: 1080px) {
+  .tile,
+  .tile.wide {
+    grid-column: span 3;
+  }
+
+  .tile:not(.feature):last-child {
+    grid-column: span 6;
+  }
 }
 
 @media (max-width: 960px) {
-  .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 860px) {
-  .hero,
-  .detail-hero {
-    min-height: auto;
+  .tile.feature,
+  .app-hero {
+    grid-column: span 6;
     grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 30px;
   }
 
-  .showcase {
-    min-height: 460px;
+  .fan,
+  .app-hero .fan {
+    min-height: 420px;
+    margin-top: 12px;
   }
 
-  .app-grid,
   .feature-list {
     grid-template-columns: 1fr;
   }
+
+  .screens {
+    padding: 22px;
+    gap: 12px;
+  }
 }
 
-@media (max-width: 560px) {
-  :root {
-    --radius-hero: 26px;
-  }
-
-  .main {
-    padding-top: 16px;
-  }
-
+@media (max-width: 640px) {
   .nav {
     min-height: 60px;
+    gap: 12px;
   }
 
   .brand-name {
@@ -991,49 +921,58 @@ p {
   }
 
   .nav-links {
-    gap: 2px;
-    font-size: 0.9rem;
+    gap: 0;
+    font-size: 0.88rem;
   }
 
   .nav-links a {
     padding: 0 10px;
   }
 
-  .hero,
-  .detail-hero,
-  .page-hero {
-    padding: 28px 22px;
+  .hero {
+    padding-top: 56px;
   }
 
-  .hero h1 {
-    font-size: 3rem;
+  .track img {
+    width: 150px;
+    margin-right: 16px;
+    border-radius: 18px;
   }
 
-  .metric {
-    flex: 1 1 120px;
-    min-width: 0;
+  .tile,
+  .tile.wide {
+    grid-column: span 6;
   }
 
-  .move-path {
+  .tile.wide .shots img:not(:first-child) {
     display: none;
   }
 
-  .detail-hero h1 {
-    font-size: 2.2rem;
+  .tile.wide .shots img {
+    width: min(220px, 74%);
+    max-width: none;
   }
 
-  .showcase {
-    min-height: 380px;
+  .fan,
+  .app-hero .fan {
+    min-height: 340px;
   }
 
-  .phone-shot {
-    width: 54%;
-    border-width: 5px;
-    border-radius: 26px;
+  .app-hero,
+  .page-hero {
+    padding: 26px 22px;
   }
 
-  .phone-shot img {
-    border-radius: 21px;
+  .screens {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .screens img {
+    scroll-snap-align: center;
   }
 
   .hero-actions .button {
@@ -1045,95 +984,28 @@ p {
   }
 }
 
-@media (max-width: 380px) {
-  .nav {
-    gap: 12px;
-  }
-
-  .nav-links {
-    gap: 0;
-    font-size: 0.84rem;
-  }
-
-  .nav-links a {
-    padding: 0 8px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .strip {
+    overflow-x: auto;
+  }
+
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }
 
-@keyframes headline-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
-    filter: blur(10px);
-  }
+@keyframes slide {
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-@keyframes line-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes path-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes glow-breathe {
-  from {
-    opacity: 0.75;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes phone-float-first {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(-6deg);
-  }
-  50% {
-    transform: translate3d(4px, -14px, 0) rotate(-4deg);
-  }
-}
-
-@keyframes phone-float-second {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(7deg);
-  }
-  50% {
-    transform: translate3d(-6px, 12px, 0) rotate(5deg);
-  }
-}
-
-@keyframes phone-float-third {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(8px, -10px, 0) rotate(2deg);
+    transform: translateX(-50%);
   }
 }

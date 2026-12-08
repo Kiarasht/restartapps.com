@@ -40,10 +40,10 @@ const contactEmail = 'restartapplication@gmail.com';
 const officialUsaJobsUrl = 'https://www.usajobs.gov/';
 ---
 
-<BaseLayout title={`${app.name} Terms of Use | Restart Apps`} description={`Terms of Use for ${app.name}.`}>
+<BaseLayout app={app} title={`${app.name} Terms of Use | Restart Apps`} description={`Terms of Use for ${app.name}.`}>
   <main class="main">
     <section class="section legal-page">
-      <div class="section-header page-hero hero-surface" data-reveal>
+      <div class="section-header page-hero hero-surface">
         <p class="eyebrow">{app.name}</p>
         <h1>Terms of Use</h1>
         <p class="legal-updated">Effective date: {effectiveDate}</p>
@@ -62,7 +62,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
           <NycJobsTerms contactEmail={contactEmail} />
         ) : isUsaJobs ? (
           <div class="legal-content">
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Agreement</h2>
               <p>
                 These Terms of Use govern your access to and use of the USAJobs mobile application
@@ -71,7 +71,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Purpose of the App</h2>
               <p>
                 The App is designed to help users browse federal job listings, save jobs, save
@@ -85,7 +85,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Eligibility and Acceptable Use</h2>
               <p>
                 You may use the App only for lawful purposes and in compliance with applicable
@@ -96,7 +96,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Job Information and Official Applications</h2>
               <p>
                 Job listings, salaries, requirements, deadlines, agency information, locations, and
@@ -112,7 +112,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Alerts, Notifications, and Saved Content</h2>
               <p>
                 The App may let you save jobs, save searches, create job alerts, view jobs that
@@ -126,7 +126,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Accounts and Authentication</h2>
               <p>
                 Certain personalization and sync features may rely on Google Sign-In and Firebase
@@ -135,7 +135,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Third-Party Services and Advertising</h2>
               <p>
                 The App relies on third-party services, including USAJOBS data services, Google
@@ -150,7 +150,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Intellectual Property</h2>
               <p>
                 The App's design, code, branding, and original content are protected by applicable
@@ -159,7 +159,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Disclaimer of Warranties</h2>
               <p>
                 The App is provided on an "as is" and "as available" basis without warranties of
@@ -168,7 +168,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Limitation of Liability</h2>
               <p>
                 To the fullest extent permitted by law, we are not liable for any indirect,
@@ -178,7 +178,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Changes and Contact</h2>
               <p>
                 We may revise these Terms from time to time. When we do, we will update the
@@ -193,7 +193,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
           </div>
         ) : (
           <div class="legal-content">
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Agreement</h2>
               <p>
                 Please read these Terms of Use carefully before using the ISS Tracker mobile
@@ -206,7 +206,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Use License</h2>
               <p>
                 Permission is granted to temporarily download one copy of {app.name} per device for
@@ -223,7 +223,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </ul>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Informational Data</h2>
               {
                 isGsaPerDiem ? (
@@ -248,7 +248,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Third-Party Services and Advertisements</h2>
               <p>
                 The Service uses {isGsaPerDiem ? 'GSA data services' : 'third-party APIs, Google Maps, Google Play services, Firebase Analytics'}, Google AdMob, and Google User Messaging Platform.
@@ -257,7 +257,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>No Affiliation</h2>
               {
                 isGsaPerDiem ? (
@@ -274,7 +274,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               }
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Disclaimer</h2>
               <p>
                 The Service and materials within are provided on an "as is" and "as available"
@@ -284,7 +284,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Limitation of Liability</h2>
               <p>
                 In no event shall we or our suppliers be liable for any damages, including loss of
@@ -293,7 +293,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Changes to These Terms</h2>
               <p>
                 We reserve the right, at our sole discretion, to modify or replace these Terms at
@@ -302,7 +302,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Governing Law</h2>
               <p>
                 These Terms are governed by and construed in accordance with the laws of Washington,
@@ -310,7 +310,7 @@ const officialUsaJobsUrl = 'https://www.usajobs.gov/';
               </p>
             </section>
 
-            <section class="legal-block" data-reveal>
+            <section class="legal-block">
               <h2>Contact</h2>
               <p>
                 If you have questions about these Terms, contact us at

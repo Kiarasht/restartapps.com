@@ -7,6 +7,9 @@ export type AppProject = {
   slug: string;
   name: string;
   eyebrow: string;
+  /** The app's own colour (from its icon and store screenshots) and a deep shade of it for backgrounds. */
+  accent: string;
+  accentDeep: string;
   shortDescription: string;
   description: string;
   icon: string;
@@ -26,6 +29,8 @@ export const apps: AppProject[] = [
     slug: 'pgnify',
     name: 'Pgnify: Chess Analysis & Stats',
     eyebrow: 'Local chess analysis',
+    accent: '#f5b83d',
+    accentDeep: '#5b2a86',
     shortDescription:
       'Review your games on your device, practice your own mistakes, and explore top players.',
     description:
@@ -52,6 +57,10 @@ export const apps: AppProject[] = [
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.restart.chesscoach'
+      },
+      {
+        label: 'Galaxy Store',
+        href: 'https://galaxystore.samsung.com/detail/com.restart.chesscoach'
       }
     ]
   },
@@ -59,6 +68,8 @@ export const apps: AppProject[] = [
     slug: 'nyc-government-jobs',
     name: 'NYC Government Job Tracker',
     eyebrow: 'NYC job search',
+    accent: '#f97316',
+    accentDeep: '#7c2d12',
     shortDescription: 'Search, save, filter, and track New York City government job opportunities.',
     description:
       'NYC Government Job Tracker helps job seekers explore New York City government openings with focused filters, saved jobs, hiring insights, alerts, reminders, and optional cloud sync.',
@@ -95,6 +106,8 @@ export const apps: AppProject[] = [
     slug: 'gsa-auction-finder',
     name: 'GSA Auction Finder',
     eyebrow: 'Federal auction discovery',
+    accent: '#f43f5e',
+    accentDeep: '#7f1d1d',
     shortDescription: 'Search, save, compare, and monitor public GSA auction listings.',
     description:
       'GSA Auction Finder helps buyers discover public GSA Auctions listings, search and filter by category, state, bid, deadline, agency, and nearby ZIP area, then save listings, compare options, and open the official listing to bid or buy.',
@@ -116,6 +129,10 @@ export const apps: AppProject[] = [
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.restart.gsaauctionfinder'
+      },
+      {
+        label: 'Galaxy Store',
+        href: 'https://galaxystore.samsung.com/detail/com.restart.gsaauctionfinder'
       }
     ]
   },
@@ -123,7 +140,9 @@ export const apps: AppProject[] = [
     slug: 'gsa-per-diem',
     name: 'US Per Diem',
     eyebrow: 'Travel rate lookup',
-    shortDescription: 'Look up GSA per diem rates, review lodging and M&IE, and generate travel expense reports.',
+    accent: '#10b981',
+    accentDeep: '#064e3b',
+    shortDescription: 'Look up GSA per diem rates and generate travel expense reports.',
     description:
       'US Per Diem helps travelers look up GSA lodging and meals and incidental expense rates by fiscal year, state, city, county, or ZIP code, then generate per diem expense reports for trips.',
     icon: '/assets/gsa-per-diem/icon.png',
@@ -159,6 +178,8 @@ export const apps: AppProject[] = [
     slug: 'usajobs',
     name: 'USAJobs',
     eyebrow: 'Federal job search',
+    accent: '#3b82f6',
+    accentDeep: '#1e2f6b',
     shortDescription: 'Search, save, filter, and track federal job opportunities with alerts that keep you moving.',
     description:
       'USAJobs helps job seekers explore federal openings with focused filters, saved jobs, alert digests, synced activity, and reminders for jobs that are closing soon.',
@@ -195,6 +216,8 @@ export const apps: AppProject[] = [
     slug: 'iss-tracker',
     name: 'ISS Tracker',
     eyebrow: 'Space station tracking',
+    accent: '#38bdf8',
+    accentDeep: '#1e3a8a',
     shortDescription: 'Track the International Space Station and see upcoming visible passes from your location.',
     description:
       'ISS Tracker gives space fans a clear way to follow the station, explore current position data, and plan when to look up for visible passes.',
@@ -249,4 +272,27 @@ export function getAvailability(app: AppProject) {
   if (downloads === 0) return { tone: 'soon', badge: 'Coming soon', value: 'Coming soon', label: 'Store launch' };
   if (downloads < 100) return { tone: 'new', badge: 'New', value: 'New', label: 'On the stores' };
   return { tone: 'live', badge: `${app.downloads} downloads`, value: app.downloads, label: 'Downloads' };
+}
+
+/** CSS custom properties that colour a page or tile in an app's own accent. */
+export function accentStyle(app: AppProject) {
+  return `--app: ${app.accent}; --app-deep: ${app.accentDeep};`;
+}
+
+/** Download value as the short display used across the site ("16K+"). */
+export function formatDownloads(value: number) {
+  if (value >= 1_000_000) return `${Math.floor(value / 1_000_000)}M+`;
+  if (value >= 1_000) return `${Math.floor(value / 1_000)}K+`;
+  return `${value}+`;
+}
+
+/** Apps by downloads, most first; the first is the home page's featured app. */
+export const appsByDownloads = [...apps].sort((a, b) => getDownloadValue(b.downloads) - getDownloadValue(a.downloads));
+
+export const totalDownloads = formatDownloads(apps.reduce((sum, app) => sum + getDownloadValue(app.downloads), 0));
+
+/** "iPhone · Android" from an app's store links. */
+export function platforms(app: AppProject) {
+  const names = new Set(app.links.map((link) => (link.label === 'App Store' ? 'iPhone' : 'Android')));
+  return [...names].join(' · ');
 }
