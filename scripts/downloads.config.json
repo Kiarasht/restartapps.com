@@ -38,6 +38,8 @@
     {
       "slug": "gsa-auction-finder",
       "googlePlayPackage": "com.restart.gsaauctionfinder",
+      "appleId": "6818754981",
+      "appleReportStartYear": 2026,
       "galaxyStoreContentId": "000009322058"
     }
   ]
