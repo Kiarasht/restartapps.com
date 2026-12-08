@@ -2,9 +2,9 @@
   "pgnify": {
     "googlePlayMinimum": 50,
     "appStoreDownloads": 14,
-    "galaxyStoreDownloads": 12,
-    "combinedMinimum": 76,
-    "display": "76+",
+    "galaxyStoreDownloads": 13,
+    "combinedMinimum": 77,
+    "display": "77+",
     "updatedAt": "2026-12-08"
   },
   "gsa-per-diem": {
@@ -18,16 +18,16 @@
   "usajobs": {
     "googlePlayMinimum": 10000,
     "appStoreDownloads": 2765,
-    "galaxyStoreDownloads": 317,
-    "combinedMinimum": 13082,
+    "galaxyStoreDownloads": 318,
+    "combinedMinimum": 13083,
     "display": "13K+",
     "updatedAt": "2026-12-08"
   },
   "iss-tracker": {
     "googlePlayMinimum": 10000,
     "appStoreDownloads": 46,
-    "galaxyStoreDownloads": 2955,
-    "combinedMinimum": 13001,
+    "galaxyStoreDownloads": 2957,
+    "combinedMinimum": 13003,
     "display": "13K+",
     "updatedAt": "2026-12-08"
   },
@@ -41,7 +41,7 @@
   },
   "gsa-auction-finder": {
     "googlePlayMinimum": 10,
-    "appStoreDownloads": null,
+    "appStoreDownloads": 0,
     "galaxyStoreDownloads": 7,
     "combinedMinimum": 17,
     "display": "17+",
