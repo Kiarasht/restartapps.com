@@ -36,15 +36,24 @@ export const apps: AppProject[] = [
       '/assets/pgnify/screenshot-2.png',
       '/assets/pgnify/screenshot-3.png'
     ],
-    status: 'Preparing for beta on iOS and Android',
-    downloads: '0',
+    status: 'Available on iOS and Android',
+    downloads: getDownloadCount('pgnify', '1+'),
     highlights: ['Local engine', 'Practice mistakes', 'Accuracy trend', 'Player stats'],
     detailHighlights: [
       'Sync a public Chess.com username or import a PGN, with no Chess.com password and no account.',
       'Analyze games privately on your device: move ratings, an evaluation bar, the engine’s top lines, and Explore mode.',
       'Practice positions from your own mistakes, follow your accuracy and recurring weaknesses, and browse titled players’ ratings and recent games.'
     ],
-    links: []
+    links: [
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/pgnify-chess-analysis-stats/id6823058069'
+      },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.restart.chesscoach'
+      }
+    ]
   },
   {
     slug: 'nyc-government-jobs',
