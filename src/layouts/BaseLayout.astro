@@ -1,10 +1,11 @@
 ---
 import '../styles/global.css';
+import { accentStyle, type AppProject } from '../data/apps';
 
-const {
-  title = 'Restart Apps',
-  description = 'Independent mobile apps from Restart Apps.'
-} = Astro.props;
+type Props = { title?: string; description?: string; app?: AppProject };
+
+// Pages about one app pass it, so their highlights and glows take that app's colour.
+const { title = 'Restart Apps', description = 'Independent mobile apps from Restart Apps.', app } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '');
 const navLinks = [
@@ -20,9 +21,8 @@ const navLinks = [
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#111B2D" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F9FBFF" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07090F" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
@@ -30,7 +30,7 @@ const navLinks = [
       document.documentElement.classList.add('js');
     </script>
   </head>
-  <body>
+  <body style={app ? accentStyle(app) : undefined}>
     <div class="site-shell">
       <header class="site-header">
         <nav class="nav" aria-label="Primary navigation">
@@ -67,31 +67,24 @@ const navLinks = [
         </div>
       </footer>
     </div>
-    <script>
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reduceMotion) {
-        document.documentElement.classList.add('reduce-motion');
-      } else {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.18,
-            rootMargin: '0px 0px -8% 0px'
-          }
-        );
-
-        document.querySelectorAll('[data-reveal]').forEach((element) => {
-          revealObserver.observe(element);
-        });
-      }
+    <script is:inline>
+      // Only a screenshot that actually had to come over the network fades in. One the browser already has (a
+      // refresh, going back, or a lazy one reached on scroll that is in the cache) shows at once. One that fails to
+      // load is shown too, never left hidden.
+      const fetchedSlowly = (image) => {
+        const entry = performance.getEntriesByName(image.currentSrc).pop();
+        return Boolean(entry) && entry.duration > 150;
+      };
+      document.querySelectorAll('img.shot').forEach((image) => {
+        if (image.complete) return;
+        image.classList.add('pending');
+        const show = () => {
+          if (!fetchedSlowly(image)) image.classList.add('instant');
+          image.classList.remove('pending');
+        };
+        image.addEventListener('load', show, { once: true });
+        image.addEventListener('error', show, { once: true });
+      });
     </script>
   </body>
 </html>

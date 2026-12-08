@@ -281,37 +281,71 @@ async function fetchAppleDownloadTotals(configApps, credentials) {
   );
 }
 
+/**
+ * One app's counts for the site. [googlePlay] and [appStore] are this run's figures, null when that store couldn't be
+ * read: the previous figure stays then, so one failing store never wipes or blocks the others. Google Play only goes
+ * up (its page shows a floor such as "10K+"). Galaxy Store doesn't publish download counts, so [app.galaxyStoreDownloads]
+ * is a figure copied by hand from Seller Portal statistics, if set.
+ */
+export function nextAppCount({ app, previous = {}, googlePlay, appStore, checkedAt }) {
+  const googlePlayMinimum = Math.max(previous.googlePlayMinimum ?? 0, googlePlay ?? 0);
+  const appStoreDownloads = app.appleId ? (appStore ?? previous.appStoreDownloads ?? null) : null;
+  const galaxyStoreDownloads = app.galaxyStoreDownloads ?? null;
+  const combinedMinimum = googlePlayMinimum + (appStoreDownloads ?? 0) + (galaxyStoreDownloads ?? 0);
+  const changed =
+    googlePlayMinimum !== previous.googlePlayMinimum ||
+    appStoreDownloads !== previous.appStoreDownloads ||
+    galaxyStoreDownloads !== (previous.galaxyStoreDownloads ?? null);
+
+  return {
+    googlePlayMinimum,
+    appStoreDownloads,
+    galaxyStoreDownloads,
+    combinedMinimum,
+    display: formatDownloadCount(combinedMinimum),
+    updatedAt: changed ? checkedAt : (previous.updatedAt ?? checkedAt)
+  };
+}
+
+/** A problem the run carries on past, shown as a warning on the GitHub Actions run. */
+const warn = (message) => console.warn(`::warning::${message.replaceAll('\n', ' ')}`);
+
 async function main() {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
   const previousCounts = JSON.parse(await readFile(countsPath, 'utf8'));
-  const credentials = readAppleCredentials();
-  const appleTotals = credentials ? await fetchAppleDownloadTotals(config.apps, credentials) : null;
   const checkedAt = dateKey(new Date());
   const nextCounts = {};
 
+  // App Store figures come from Apple's sales reports; if they fail, the last ones are kept and Google Play still updates.
+  let appleTotals = null;
+  try {
+    const credentials = readAppleCredentials();
+    appleTotals = credentials ? await fetchAppleDownloadTotals(config.apps, credentials) : null;
+  } catch (error) {
+    warn(`App Store counts were not updated, the last ones are kept: ${error.message}`);
+  }
+
   for (const app of config.apps) {
-    const previous = previousCounts[app.slug] ?? {};
-    const fetchedGoogleMinimum = await fetchGooglePlayMinimum(app.googlePlayPackage);
-    const googlePlayMinimum = Math.max(previous.googlePlayMinimum ?? 0, fetchedGoogleMinimum);
-    const appStoreDownloads = app.appleId
-      ? (appleTotals?.[app.appleId] ?? previous.appStoreDownloads ?? null)
-      : null;
-    const combinedMinimum = googlePlayMinimum + (appStoreDownloads ?? 0);
-    const changed =
-      googlePlayMinimum !== previous.googlePlayMinimum ||
-      appStoreDownloads !== previous.appStoreDownloads;
+    let googlePlay = null;
+    try {
+      googlePlay = await fetchGooglePlayMinimum(app.googlePlayPackage);
+    } catch (error) {
+      warn(`${app.slug}: Google Play count was not updated, the last one is kept: ${error.message}`);
+    }
 
-    nextCounts[app.slug] = {
-      googlePlayMinimum,
-      appStoreDownloads,
-      combinedMinimum,
-      display: formatDownloadCount(combinedMinimum),
-      updatedAt: changed ? checkedAt : (previous.updatedAt ?? checkedAt)
-    };
+    const count = nextAppCount({
+      app,
+      previous: previousCounts[app.slug],
+      googlePlay,
+      appStore: appleTotals?.[app.appleId] ?? null,
+      checkedAt
+    });
+    nextCounts[app.slug] = count;
 
-    const appleSummary = appStoreDownloads === null ? 'not configured' : appStoreDownloads;
+    const appleSummary = count.appStoreDownloads ?? 'not configured';
+    const galaxySummary = count.galaxyStoreDownloads ?? 'not set';
     console.log(
-      `${app.slug}: Google Play ${googlePlayMinimum}, App Store ${appleSummary}, combined ${nextCounts[app.slug].display}`
+      `${app.slug}: Google Play ${count.googlePlayMinimum}, App Store ${appleSummary}, Galaxy Store ${galaxySummary}, combined ${count.display}`
     );
   }
 

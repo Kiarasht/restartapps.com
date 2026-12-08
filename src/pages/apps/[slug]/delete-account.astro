@@ -19,20 +19,20 @@ const contactEmail = 'restartapplication@gmail.com';
 const deletionEmail = `mailto:${contactEmail}?subject=NYC%20Government%20Job%20Tracker%20account%20deletion%20request`;
 ---
 
-<BaseLayout
+<BaseLayout app={app}
   title={`Delete your ${app.name} account | Restart Apps`}
   description={`Instructions for deleting your ${app.name} account and associated synced data.`}
 >
   <main class="main">
     <section class="section legal-page">
-      <div class="section-header page-hero hero-surface" data-reveal>
+      <div class="section-header page-hero hero-surface">
         <p class="eyebrow">{app.name}</p>
         <h1>Account deletion</h1>
         <p class="legal-updated">Last updated: November 11, 2026</p>
       </div>
 
       <div class="legal-content">
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Delete your account in the App</h2>
           <ol>
             <li>Open NYC Government Job Tracker and go to <b>Settings</b>.</li>
@@ -46,7 +46,7 @@ const deletionEmail = `mailto:${contactEmail}?subject=NYC%20Government%20Job%20T
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Request deletion by email</h2>
           <p>
             If you cannot access the App, send a request from the email address associated with your
@@ -60,7 +60,7 @@ const deletionEmail = `mailto:${contactEmail}?subject=NYC%20Government%20Job%20T
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>What may remain</h2>
           <p>
             Deleting your App account does not erase purchase records maintained by Google Play or

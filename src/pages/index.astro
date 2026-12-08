@@ -1,92 +1,73 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MovePath from '../components/MovePath.astro';
-import { apps, getAvailability, getDownloadValue } from '../data/apps';
+import { accentStyle, apps, appsByDownloads, getAvailability, platforms, totalDownloads } from '../data/apps';
 
-const homepageApps = [...apps].sort((firstApp, secondApp) => {
-  return getDownloadValue(secondApp.downloads) - getDownloadValue(firstApp.downloads);
-});
-
-const formatDownloadValue = (downloads: number) => {
-  if (downloads >= 1_000_000) return `${Math.floor(downloads / 1_000_000)}M+`;
-  if (downloads >= 1_000) return `${Math.floor(downloads / 1_000)}K+`;
-  return `${downloads}+`;
-};
-
-const totalDownloads = formatDownloadValue(
-  homepageApps.reduce((total, app) => total + getDownloadValue(app.downloads), 0)
-);
-
-const featuredShots = homepageApps.map((app) => app.screenshots[0]).filter(Boolean).slice(0, 3);
+// The most downloaded app gets the big tile, the next two the wide tiles, and the rest follow in download order.
+const [featured, ...others] = appsByDownloads;
+const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
 ---
 
 <BaseLayout
-  title="Restart Apps | Practical mobile apps"
-  description="Restart Apps builds practical mobile apps for chess analysis, job search, federal auctions, space tracking, travel, and everyday tools."
+  title="Restart Apps | Apps that do one job really well"
+  description="Restart Apps builds focused mobile apps for chess analysis, government job searches, federal auctions, travel per diem rates, and tracking the International Space Station."
 >
-  <main class="main">
-    <section class="hero hero-surface">
-      <MovePath />
-      <div class="hero-content" data-reveal>
-        <h1 class="headline">Restart <span class="accent-word">Apps</span></h1>
-        <p class="hero-copy" data-reveal>
-          We create high-quality, user-friendly mobile apps for focused everyday tasks. From
-          analyzing your chess games and finding government jobs to discovering federal auctions
-          and tracking the International Space Station, each app is designed to feel clear,
-          useful, and easy to come back to.
-        </p>
-        <div class="hero-metrics" data-reveal>
-          <div class="metric">
-            <strong>{totalDownloads}</strong>
-            <span>Total downloads</span>
-          </div>
-          <div class="metric">
-            <strong>{homepageApps.length}</strong>
-            <span>Mobile apps</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="showcase" aria-label="App screenshots">
-        <div class="phone-stack">
-          {
-            featuredShots.map((shot, index) => (
-              <div class={`phone-shot ${['first', 'second', 'third'][index]}`}>
-                <img src={shot} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
-              </div>
-            ))
-          }
-        </div>
+  <main>
+    <section class="hero main">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <p class="chip">{apps.length} apps · {totalDownloads} downloads · iOS &amp; Android</p>
+      <h1>Apps that do <span class="gradient-word">one job</span> really well.</h1>
+      <p class="lede">
+        Analyze your chess games, find a government job, catch a federal auction, look up per diem rates, or spot the
+        space station tonight.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#apps">See the apps</a>
       </div>
     </section>
 
-    <section class="section" id="apps">
-      <div class="section-header" data-reveal>
-        <h2>Apps</h2>
+    <section class="strip" aria-hidden="true">
+      <div class="track">
+        {[...strip, ...strip].map((shot) => <img src={shot} alt="" width="990" height="2151" loading="lazy" />)}
       </div>
+    </section>
 
-      <div class="app-grid">
-        {
-          homepageApps.map((app, index) => (
-            <a class="app-card" href={`/apps/${app.slug}`} data-reveal style={`--reveal-delay: ${index * 90}ms`}>
-              <div class="app-card-top">
-                <img class="app-icon" src={app.icon} alt={`${app.name} icon`} loading="lazy" />
-                <span class={`badge is-${getAvailability(app).tone}`}>{getAvailability(app).badge}</span>
-              </div>
-              <div>
-                <p class="eyebrow">{app.eyebrow}</p>
-                <h3>{app.name}</h3>
-                <p>{app.shortDescription}</p>
-              </div>
-              <div class="pill-row" aria-label={`${app.name} features`}>
-                {app.highlights.map((highlight) => (
-                  <span class="pill">{highlight}</span>
-                ))}
-              </div>
-            </a>
-          ))
-        }
-      </div>
+    <section class="bento main" id="apps" aria-label="Apps">
+      <a class="tile feature" href={`/apps/${featured.slug}`} style={accentStyle(featured)}>
+        <div>
+          <span class="tag">Most downloaded · {featured.downloads}</span>
+          <img class="app-icon" src={featured.icon} alt="" width="72" height="72" />
+          <h2>{featured.name}</h2>
+          <p>{featured.description}</p>
+          <div class="stores">
+            {featured.links.map((link) => <span class="store">{link.label}</span>)}
+          </div>
+        </div>
+        <div class="fan" aria-hidden="true">
+          {featured.screenshots.slice(0, 2).map((shot) => (
+            <img class="shot" src={shot} alt="" width="990" height="2151" />
+          ))}
+        </div>
+      </a>
+
+      {
+        others.map((app, index) => (
+          <a class:list={['tile', { wide: index < 2 }]} href={`/apps/${app.slug}`} style={accentStyle(app)}>
+            <div class="tile-head">
+              <img class="app-icon" src={app.icon} alt="" width="52" height="52" loading="lazy" />
+              <span class="count">{getAvailability(app).badge}</span>
+            </div>
+            {/* The short name ("Pgnify", not its store subtitle) keeps every tile title on one line. */}
+            <h3>{app.name.split(':')[0]}</h3>
+            <p class="desc">{app.shortDescription}</p>
+            <p class="plat">{platforms(app)}</p>
+            <div class="shots" aria-hidden="true">
+              {app.screenshots.slice(0, 3).map((shot) => (
+                <img class="shot" src={shot} alt="" width="990" height="2151" loading="lazy" />
+              ))}
+            </div>
+          </a>
+        ))
+      }
     </section>
   </main>
 </BaseLayout>

@@ -1,6 +1,12 @@
 {
   "apps": [
     {
+      "slug": "pgnify",
+      "googlePlayPackage": "com.restart.chesscoach",
+      "appleId": "6823058069",
+      "appleReportStartYear": 2026
+    },
+    {
       "slug": "gsa-per-diem",
       "googlePlayPackage": "com.restart.gsaperdiem",
       "appleId": "6779188397",

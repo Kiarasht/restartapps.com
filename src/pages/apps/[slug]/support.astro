@@ -16,10 +16,10 @@ const supportEmail = 'restartapplication@gmail.com';
 const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
 ---
 
-<BaseLayout title={`${app.name} Support | Restart Apps`} description={`Support for ${app.name}.`}>
+<BaseLayout app={app} title={`${app.name} Support | Restart Apps`} description={`Support for ${app.name}.`}>
   <main class="main">
     <section class="section legal-page">
-      <div class="section-header page-hero hero-surface" data-reveal>
+      <div class="section-header page-hero hero-surface">
         <p class="eyebrow">{app.name}</p>
         <h1>Support</h1>
         <p>
@@ -35,7 +35,7 @@ const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
       </div>
 
       <div class="legal-content">
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Game imports and analysis</h2>
           <p>
             Include whether the game came from a public Chess.com username, pasted PGN, or a PGN
@@ -44,7 +44,7 @@ const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Practice and progress</h2>
           <p>
             Practice positions and the accuracy and weakness summaries on Home come from your own
@@ -54,7 +54,7 @@ const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Privacy choices</h2>
           <p>
             If a game review does not open, include your region, whether a privacy message appeared,
@@ -64,7 +64,7 @@ const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Local data</h2>
           <p>
             Pgnify has no app account or cloud sync. Removing the App or clearing its data removes
@@ -73,7 +73,7 @@ const supportHref = `mailto:${supportEmail}?subject=Pgnify%20support`;
           </p>
         </section>
 
-        <section class="legal-block" data-reveal>
+        <section class="legal-block">
           <h2>Policies</h2>
           <p>
             Review the <a href={`/apps/${app.slug}/privacy`}>Pgnify Privacy Policy</a> and

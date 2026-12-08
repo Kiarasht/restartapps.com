@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import MovePath from '../../components/MovePath.astro';
-import { apps, getAvailability } from '../../data/apps';
+import { apps, getAvailability, platforms } from '../../data/apps';
 
 export function getStaticPaths() {
   return apps.map((app) => ({
@@ -12,75 +11,86 @@ export function getStaticPaths() {
 
 const app = Astro.props.app;
 const availability = getAvailability(app);
+// Only these apps have their own support or account deletion page (see apps/[slug]/support and delete-account).
+const supportHref = app.slug === 'pgnify' ? `/apps/${app.slug}/support` : '/support';
+const deletionHref = app.slug === 'nyc-government-jobs' ? `/apps/${app.slug}/delete-account` : '/delete-account';
 ---
 
-<BaseLayout title={`${app.name} | Restart Apps`} description={app.shortDescription}>
+<BaseLayout title={`${app.name} | Restart Apps`} description={app.shortDescription} app={app}>
   <main class="main">
-    <section class="detail-hero hero-surface">
-      <MovePath />
-      <div data-reveal>
-        <div class="detail-title-row">
-          <img class="app-icon" src={app.icon} alt={`${app.name} icon`} />
-          <div>
-            <p class="eyebrow">{app.eyebrow}</p>
-            <h1 class="headline">{app.name}</h1>
-          </div>
-        </div>
-        <p class="detail-copy" data-reveal>{app.description}</p>
-        <div class="hero-metrics" data-reveal>
-          <div class={`metric is-${availability.tone}`}>
-            <strong>{availability.value}</strong>
-            <span>{availability.label}</span>
-          </div>
+    <section class="app-hero hero-surface">
+      <div>
+        <a class="back-link" href="/#apps">← All apps</a>
+        <img class="app-icon" src={app.icon} alt={`${app.name} icon`} width="72" height="72" />
+        <p class="eyebrow">{app.eyebrow}</p>
+        <h1>{app.name}</h1>
+        <p class="detail-copy">{app.description}</p>
+        <div class="facts">
+          <span class="chip">{availability.tone === 'live' ? availability.badge : availability.value}</span>
+          <span class="chip">{platforms(app)}</span>
         </div>
         {
           app.links.length > 0 && (
-            <div class="hero-actions" data-reveal>
-              {app.links.map((link) => <a class="button primary" href={link.href}>{link.label}</a>)}
+            <div class="hero-actions">
+              {app.links.map((link, index) => (
+                <a class:list={['button', index === 0 ? 'primary' : 'secondary']} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
             </div>
           )
         }
       </div>
-
-      <div class="showcase detail-showcase" aria-label={`${app.name} screenshots`}>
-        <div class="phone-stack">
-          {
-            app.screenshots.slice(0, 3).map((screenshot, index) => (
-              <div class={`phone-shot ${['third', 'first', 'second'][index]}`}>
-                <img
-                  src={screenshot}
-                  alt={`${app.name} screenshot ${index + 1}`}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                />
-              </div>
-            ))
-          }
-        </div>
+      <div class="fan" aria-hidden="true">
+        {app.screenshots.slice(0, 2).map((shot) => (
+          <img class="shot" src={shot} alt="" width="990" height="2151" />
+        ))}
       </div>
     </section>
 
     <section class="section">
-      <div class="section-header" data-reveal>
+      <div class="section-header">
         <p class="eyebrow">{app.status}</p>
+        <h2>A closer look</h2>
+      </div>
+      <div class="screens">
+        {app.screenshots.map((shot, index) => (
+          <img
+            class="shot"
+            src={shot}
+            alt={`${app.name} screenshot ${index + 1}`}
+            width="990"
+            height="2151"
+            loading="lazy"
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">What it does</p>
         <h2>Built for the task</h2>
       </div>
       <ul class="feature-list">
         {
-          app.detailHighlights.map((highlight, index) => (
-            <li data-reveal style={`--reveal-delay: ${index * 90}ms`}>{highlight}</li>
+          app.detailHighlights.map((highlight) => (
+            <li>{highlight}</li>
           ))
         }
       </ul>
     </section>
 
     <section class="section">
-      <div class="section-header" data-reveal>
-        <p class="eyebrow">Legal</p>
-        <h2>{app.name} policies</h2>
+      <div class="section-header">
+        <p class="eyebrow">Help and policies</p>
+        <h2>Support and legal</h2>
       </div>
-      <div class="legal-link-row" data-reveal>
+      <div class="policy-links">
+        <a class="button secondary" href={supportHref}>Support</a>
         <a class="button secondary" href={`/apps/${app.slug}/privacy`}>Privacy Policy</a>
         <a class="button secondary" href={`/apps/${app.slug}/terms`}>Terms of Use</a>
+        <a class="button secondary" href={deletionHref}>Account deletion</a>
       </div>
     </section>
   </main>
