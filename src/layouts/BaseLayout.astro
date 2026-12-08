@@ -68,6 +68,16 @@ const navLinks = [
       </footer>
     </div>
     <script>
+      // Phone screenshots start hidden and fade in once loaded. One that failed is shown too, never left hidden.
+      document.querySelectorAll<HTMLImageElement>('.phone-shot img').forEach((image) => {
+        const show = () => image.classList.add('is-loaded');
+        if (image.complete) show();
+        else {
+          image.addEventListener('load', show, { once: true });
+          image.addEventListener('error', show, { once: true });
+        }
+      });
+
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (reduceMotion) {

@@ -32,9 +32,9 @@ export const apps: AppProject[] = [
       'Pgnify turns Chess.com games and PGN files into private, on-device analysis with the Arasan chess engine. Find the moves that cost you, see the engine’s top lines, practice the positions you got wrong, track your accuracy over time, and explore the world’s titled players on iPhone, iPad, and Android.',
     icon: '/assets/pgnify/icon.png',
     screenshots: [
-      '/assets/pgnify/screenshot-1.png',
-      '/assets/pgnify/screenshot-2.png',
-      '/assets/pgnify/screenshot-3.png'
+      '/assets/pgnify/screenshot-1-v2.png',
+      '/assets/pgnify/screenshot-2-v2.png',
+      '/assets/pgnify/screenshot-3-v2.png'
     ],
     status: 'Available on iOS and Android',
     downloads: getDownloadCount('pgnify', '1+'),

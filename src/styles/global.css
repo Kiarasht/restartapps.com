@@ -485,11 +485,24 @@ p {
 
 .phone-shot img {
   width: 100%;
-  /* Each screenshot keeps its own shape (store sets are 9:16 or iPhone-tall); 9:16 until it loads. */
-  aspect-ratio: auto 9 / 16;
+  /*
+   * Every app's screenshots are the App Store iPhone shape (990 × 2151, also the img's width and height), so the
+   * frame has its final height before the image arrives instead of growing when it loads.
+   */
+  aspect-ratio: auto 990 / 2151;
   height: auto;
   object-fit: cover;
   border-radius: 27px;
+}
+
+/* Screenshots fade in once loaded instead of popping in (the script in BaseLayout marks them). */
+.js .phone-shot img {
+  opacity: 0;
+  transition: opacity 450ms var(--ease);
+}
+
+.js .phone-shot img.is-loaded {
+  opacity: 1;
 }
 
 .phone-shot.first {

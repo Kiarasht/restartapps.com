@@ -52,7 +52,7 @@ const featuredShots = homepageApps.map((app) => app.screenshots[0]).filter(Boole
           {
             featuredShots.map((shot, index) => (
               <div class={`phone-shot ${['first', 'second', 'third'][index]}`}>
-                <img src={shot} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
+                <img src={shot} alt="" width="990" height="2151" loading={index === 0 ? 'eager' : 'lazy'} />
               </div>
             ))
           }
