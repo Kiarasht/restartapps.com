@@ -2,49 +2,49 @@
   "pgnify": {
     "googlePlayMinimum": 50,
     "appStoreDownloads": 14,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 64,
-    "display": "64+",
+    "galaxyStoreDownloads": 12,
+    "combinedMinimum": 76,
+    "display": "76+",
     "updatedAt": "2026-12-08"
   },
   "gsa-per-diem": {
     "googlePlayMinimum": 1000,
     "appStoreDownloads": 468,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 1468,
-    "display": "1.4K+",
+    "galaxyStoreDownloads": 265,
+    "combinedMinimum": 1733,
+    "display": "1.7K+",
     "updatedAt": "2026-12-08"
   },
   "usajobs": {
     "googlePlayMinimum": 10000,
     "appStoreDownloads": 2765,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 12765,
-    "display": "12.7K+",
+    "galaxyStoreDownloads": 317,
+    "combinedMinimum": 13082,
+    "display": "13K+",
     "updatedAt": "2026-12-08"
   },
   "iss-tracker": {
     "googlePlayMinimum": 10000,
     "appStoreDownloads": 46,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 10046,
-    "display": "10K+",
+    "galaxyStoreDownloads": 2955,
+    "combinedMinimum": 13001,
+    "display": "13K+",
     "updatedAt": "2026-12-08"
   },
   "nyc-government-jobs": {
     "googlePlayMinimum": 50,
     "appStoreDownloads": 117,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 167,
-    "display": "167+",
+    "galaxyStoreDownloads": 206,
+    "combinedMinimum": 373,
+    "display": "373+",
     "updatedAt": "2026-12-08"
   },
   "gsa-auction-finder": {
     "googlePlayMinimum": 10,
     "appStoreDownloads": null,
-    "galaxyStoreDownloads": null,
-    "combinedMinimum": 10,
-    "display": "10+",
+    "galaxyStoreDownloads": 7,
+    "combinedMinimum": 17,
+    "display": "17+",
     "updatedAt": "2026-12-08"
   }
 }
