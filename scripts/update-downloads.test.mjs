@@ -6,7 +6,9 @@ import {
   nextAppCount,
   parseAppleSalesReport,
   parseCompactCount,
-  parseGooglePlayDownloads
+  parseGooglePlayDownloads,
+  parseSamsungSellerMetric,
+  samsungPeriods
 } from './update-downloads.mjs';
 
 test('parses compact store counts', () => {
@@ -73,4 +75,34 @@ test('nothing new keeps the last update date', () => {
   const previous = { googlePlayMinimum: 1_000, appStoreDownloads: null, galaxyStoreDownloads: null, updatedAt: '2026-10-04' };
   const count = nextAppCount({ app: { slug: 'gsa-per-diem' }, previous, googlePlay: 1_000, appStore: null, checkedAt: '2026-12-07' });
   assert.equal(count.updatedAt, '2026-10-04');
+});
+
+test('Galaxy Store periods are calendar years ending on the given day', () => {
+  assert.deepEqual(samsungPeriods(2025, '2026-12-07'), [
+    { startDate: '2025-01-01', endDate: '2025-12-31' },
+    { startDate: '2026-01-01', endDate: '2026-12-07' }
+  ]);
+});
+
+test('reads Galaxy Store downloads per app across periods from a sellerMetric response', () => {
+  const response = {
+    data: {
+      periods: [
+        { startDate: '2025-01-01', endDate: '2025-12-31', contentMetrics: { '000001234567': { total_unique_installs_filter: { value: 30 } } } },
+        { startDate: '2026-01-01', endDate: '2026-12-07', contentMetrics: { '000001234567': { total_unique_installs_filter: 12 } } }
+      ],
+      content: [{ content: '000001234567', content_name: 'Pgnify' }]
+    }
+  };
+  assert.deepEqual(parseSamsungSellerMetric(response), { '000001234567': { name: 'Pgnify', downloads: 42 } });
+});
+
+test('an app with a Galaxy content ID uses the API figure, and keeps its last one when Samsung fails', () => {
+  const app = { slug: 'pgnify', galaxyStoreContentId: '000001234567' };
+  const previous = { googlePlayMinimum: 50, appStoreDownloads: null, galaxyStoreDownloads: 20, updatedAt: '2026-12-01' };
+  const fresh = nextAppCount({ app, previous, googlePlay: 50, appStore: null, galaxyStore: 42, checkedAt: '2026-12-07' });
+  assert.equal(fresh.galaxyStoreDownloads, 42);
+  assert.equal(fresh.combinedMinimum, 92);
+  const failed = nextAppCount({ app, previous, googlePlay: 50, appStore: null, galaxyStore: null, checkedAt: '2026-12-07' });
+  assert.equal(failed.galaxyStoreDownloads, 20);
 });
