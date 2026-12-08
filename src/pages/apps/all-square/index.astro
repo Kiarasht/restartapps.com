@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allSquare as app } from '../../../data/apps';
+
+// All Square isn't in `apps` before launch, so this page is reachable by its URL (the store
+// listings link here) but isn't linked from the home page.
+const highlights = [
+  'Add a shared cost, then choose who paid and who shares it.',
+  'See who owes whom, settled in as few payments as possible.',
+  'Invite friends to a group with a link or a code.'
+];
+---
+
+<BaseLayout title={`${app.name} | Restart Apps`} description={app.shortDescription} app={app}>
+  <main class="main">
+    <section class="app-hero hero-surface">
+      <div>
+        <a class="back-link" href="/#apps">← All apps</a>
+        <img class="app-icon" src={app.icon} alt={`${app.name} icon`} width="72" height="72" />
+        <p class="eyebrow">{app.eyebrow}</p>
+        <h1>{app.name}</h1>
+        <p class="detail-copy">{app.description}</p>
+        <div class="facts">
+          <span class="chip">{app.status}</span>
+          <span class="chip">iPhone, iPad and Android</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">What it does</p>
+        <h2>Built for the task</h2>
+      </div>
+      <ul class="feature-list">
+        {highlights.map((highlight) => <li>{highlight}</li>)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">Help and policies</p>
+        <h2>Support and legal</h2>
+      </div>
+      <div class="policy-links">
+        <a class="button secondary" href={`/apps/${app.slug}/support`}>Support</a>
+        <a class="button secondary" href={`/apps/${app.slug}/privacy`}>Privacy Policy</a>
+        <a class="button secondary" href={`/apps/${app.slug}/delete-account`}>Account deletion</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
