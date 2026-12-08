@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allSquare as app } from '../../../data/apps';
+
+// The All Square app links here from its Premium screen. Keep it in step with what the app does
+// (Visual-Expense-Splitter docs/RELEASE.md, "Store privacy answers").
+const effectiveDate = 'December 8, 2026';
+const contactEmail = 'support@restartapps.com';
+---
+
+<BaseLayout app={app} title={`${app.name} Privacy Policy | Restart Apps`} description={`Privacy Policy for ${app.name}.`}>
+  <main class="main">
+    <section class="section legal-page">
+      <div class="section-header page-hero hero-surface">
+        <p class="eyebrow">{app.name}</p>
+        <h1>Privacy Policy</h1>
+        <p class="legal-updated">Effective date: {effectiveDate}</p>
+      </div>
+
+      <div class="legal-content">
+        <section class="legal-block">
+          <h2>Overview</h2>
+          <p>
+            All Square helps friends split costs. This policy explains what Restart Apps ("we", "us",
+            or "our") collects in the All Square app on iPhone, iPad, and Android, why, who else
+            handles it, and how to delete it.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Your account</h2>
+          <p>
+            You can sign in with Apple or Google. We then receive your name, your email address, and
+            an account ID from them. We use these only to sign you in, to show your first name to
+            friends you invite, and to keep your groups with your account. You can use All Square
+            without signing in.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Groups you sync</h2>
+          <p>
+            When you turn on sync for a group, or join one, we store that group so everyone in it sees
+            the same thing: its name, currency, and cover photo, the people in it, the expenses and
+            payments (amounts, dates, notes, and receipt photos), and which account added each change.
+            Only the group's members can read it.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Premium</h2>
+          <p>
+            Premium is a subscription you buy through the App Store or Google Play. Apple or Google
+            handles the payment; we never see your card. We receive a record of the purchase from the
+            store (the plan and when it ends) and check it with them, so your groups know you have
+            Premium.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Who handles your data</h2>
+          <p>
+            Synced data is stored with Google Firebase (Google Cloud, in the United States). Sign-in is
+            handled by Apple and Google, and purchases by the App Store and Google Play. Firebase checks
+            that requests come from the real app, using Apple's and Google's app-checking services. We
+            don't sell your data, show ads, use analytics, or track you across other apps and websites.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Files you export</h2>
+          <p>
+            When you choose Export, the app writes a file to the place you pick. Who can see that file
+            depends on where you save or send it.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Payments between friends</h2>
+          <p>All Square never moves money. Copy and Share only pass text to the app you choose.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Deleting your data</h2>
+          <p>
+            In the app, go to Settings, then Account, then Delete account. This deletes your account and
+            your Premium purchase records, and takes you out of every group you synced. A group nobody
+            is left in is deleted with its photos. Groups your friends still use keep the expenses that
+            were added to them. See <a href={`/apps/${app.slug}/delete-account`}>account deletion</a>.
+          </p>
+          <p>
+            Deleting your account doesn't cancel a subscription. Cancel it in your App Store or Google
+            Play subscriptions.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Children</h2>
+          <p>All Square isn't directed at children under 13, and we don't knowingly collect their data.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Changes</h2>
+          <p>If this policy changes, we'll update this page and its effective date.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Contact</h2>
+          <p>Questions or requests: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        </section>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

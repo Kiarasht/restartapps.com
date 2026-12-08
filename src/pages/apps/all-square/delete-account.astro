@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allSquare as app } from '../../../data/apps';
+
+const contactEmail = 'support@restartapps.com';
+const deletionEmail = `mailto:${contactEmail}?subject=All%20Square%20account%20deletion%20request`;
+---
+
+<BaseLayout app={app}
+  title={`Delete your ${app.name} account | Restart Apps`}
+  description={`Instructions for deleting your ${app.name} account and associated synced data.`}
+>
+  <main class="main">
+    <section class="section legal-page">
+      <div class="section-header page-hero hero-surface">
+        <p class="eyebrow">{app.name}</p>
+        <h1>Account deletion</h1>
+        <p class="legal-updated">Last updated: December 8, 2026</p>
+      </div>
+
+      <div class="legal-content">
+        <section class="legal-block">
+          <h2>Delete your account in the App</h2>
+          <ol>
+            <li>Open All Square and go to <b>Settings</b>.</li>
+            <li>In <b>Account</b>, choose <b>Delete account</b>.</li>
+            <li>Confirm, and sign in again if you're asked to.</li>
+          </ol>
+          <p>
+            This deletes your account and your Premium purchase records, and takes you out of every
+            group you synced. A group nobody is left in is deleted with its photos. Groups your friends
+            still use keep the expenses that were added to them.
+          </p>
+          <p>
+            Deleting your account doesn't cancel a subscription. Cancel it in your App Store or Google
+            Play subscriptions.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Request deletion by email</h2>
+          <p>
+            If you can't open the App, email us from the address of the Apple or Google account you
+            signed in with, and say that you want your All Square account deleted. We may need to check
+            that the account is yours first.
+          </p>
+          <p><a class="button primary" href={deletionEmail}>Email an account-deletion request</a></p>
+          <p>
+            You can also email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> directly.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

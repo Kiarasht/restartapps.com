@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allSquare as app } from '../../../data/apps';
+
+const supportEmail = 'support@restartapps.com';
+const supportHref = `mailto:${supportEmail}?subject=All%20Square%20support`;
+---
+
+<BaseLayout app={app} title={`${app.name} Support | Restart Apps`} description={`Support for ${app.name}.`}>
+  <main class="main">
+    <section class="section legal-page">
+      <div class="section-header page-hero hero-surface">
+        <p class="eyebrow">{app.name}</p>
+        <h1>Support</h1>
+        <p>
+          For help with All Square, email us with your device (iPhone, iPad, or Android), its system
+          version, and a short description of what happened. Please don't include passwords or card
+          details.
+        </p>
+        <p class="contact-email">
+          <a href={supportHref}>{supportEmail}</a>
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href={supportHref}>Email support</a>
+        </div>
+      </div>
+
+      <div class="legal-content">
+        <section class="legal-block">
+          <h2>Sync and invites</h2>
+          <p>
+            Tell us the group's name, whether sync was turned on from that group's page, and what its
+            sync label showed. For an invite, include whether the link or the code didn't work, and
+            on which phone.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Premium</h2>
+          <p>
+            Premium is billed by the App Store or Google Play. To cancel or change your plan, use your
+            store's subscriptions page. If Premium doesn't show after buying, open Settings and choose
+            Restore purchases.
+          </p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Policies</h2>
+          <p>
+            Review the <a href={`/apps/${app.slug}/privacy`}>All Square Privacy Policy</a> and how to
+            <a href={`/apps/${app.slug}/delete-account`}>delete your account</a>.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

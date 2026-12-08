@@ -252,6 +252,27 @@ export const apps: AppProject[] = [
   }
 ];
 
+/**
+ * All Square has its legal and support pages here before launch, but no card or app page yet:
+ * it isn't in `apps`, so the home page, totals and app pages leave it out.
+ */
+export const allSquare: AppProject = {
+  slug: 'all-square',
+  name: 'All Square: Split Group Costs',
+  eyebrow: 'Group expenses',
+  accent: '#e07a5f',
+  accentDeep: '#1b2f5b',
+  shortDescription: 'Split costs with friends and see who owes whom.',
+  description: 'All Square turns a pile of shared expenses into a few clear payments.',
+  icon: '/assets/all-square/icon.svg',
+  screenshots: [],
+  status: 'Coming soon',
+  downloads: '0',
+  highlights: [],
+  detailHighlights: [],
+  links: []
+};
+
 export function getAppBySlug(slug: string) {
   return apps.find((app) => app.slug === slug);
 }
