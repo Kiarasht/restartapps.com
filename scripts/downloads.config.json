@@ -4,35 +4,41 @@
       "slug": "pgnify",
       "googlePlayPackage": "com.restart.chesscoach",
       "appleId": "6823058069",
-      "appleReportStartYear": 2026
+      "appleReportStartYear": 2026,
+      "galaxyStoreContentId": "000009336518"
     },
     {
       "slug": "gsa-per-diem",
       "googlePlayPackage": "com.restart.gsaperdiem",
       "appleId": "6779188397",
-      "appleReportStartYear": 2026
+      "appleReportStartYear": 2026,
+      "galaxyStoreContentId": "000007593131"
     },
     {
       "slug": "usajobs",
       "googlePlayPackage": "com.restart.usajobs",
       "appleId": "6771679907",
-      "appleReportStartYear": 2026
+      "appleReportStartYear": 2026,
+      "galaxyStoreContentId": "000008911594"
     },
     {
       "slug": "iss-tracker",
       "googlePlayPackage": "com.restart.spacestationtracker",
       "appleId": "6803000019",
-      "appleReportStartYear": 2026
+      "appleReportStartYear": 2026,
+      "galaxyStoreContentId": "000005408031"
     },
     {
       "slug": "nyc-government-jobs",
       "googlePlayPackage": "com.restart.nycjobs",
       "appleId": "6791472621",
-      "appleReportStartYear": 2026
+      "appleReportStartYear": 2026,
+      "galaxyStoreContentId": "000009134085"
     },
     {
       "slug": "gsa-auction-finder",
-      "googlePlayPackage": "com.restart.gsaauctionfinder"
+      "googlePlayPackage": "com.restart.gsaauctionfinder",
+      "galaxyStoreContentId": "000009322058"
     }
   ]
 }

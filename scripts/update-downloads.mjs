@@ -283,7 +283,7 @@ async function fetchAppleDownloadTotals(configApps, credentials) {
 
 const samsungApi = 'https://devapi.samsungapps.com';
 const samsungDownloadMetric = 'total_unique_installs_filter';
-const samsungFirstYear = 2020;
+const samsungFirstYear = 2012;
 
 function readSamsungCredentials() {
   const names = ['SAMSUNG_SERVICE_ACCOUNT_ID', 'SAMSUNG_PRIVATE_KEY'];
