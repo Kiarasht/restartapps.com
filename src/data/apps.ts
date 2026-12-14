@@ -117,7 +117,7 @@ export const apps: AppProject[] = [
       '/assets/gsa-auction-finder/screenshot-2-v2.png',
       '/assets/gsa-auction-finder/screenshot-3-v2.png'
     ],
-    status: 'Available on Android',
+    status: 'Available on iOS and Android',
     downloads: getDownloadCount('gsa-auction-finder', '1+'),
     highlights: ['Auction search', 'Saved listings', 'Comparisons', 'Alerts'],
     detailHighlights: [
@@ -126,6 +126,10 @@ export const apps: AppProject[] = [
       'Use best-effort daily alerts, notification health, official listing links, and Pro options for more alerts and an ad-free experience.'
     ],
     links: [
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/usa-federal-auction-tracker/id6818754981'
+      },
       {
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.restart.gsaauctionfinder'
