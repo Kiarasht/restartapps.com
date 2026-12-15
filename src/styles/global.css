@@ -768,6 +768,11 @@ img.shot.instant {
   line-height: 1.7;
 }
 
+.business-address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
 .legal-block h2 {
   margin: 0 0 12px;
   color: var(--ink);
