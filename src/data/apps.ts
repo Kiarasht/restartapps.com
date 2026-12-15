@@ -104,13 +104,13 @@ export const apps: AppProject[] = [
   },
   {
     slug: 'gsa-auction-finder',
-    name: 'GSA Auction Finder',
+    name: 'USA Federal Auction Tracker',
     eyebrow: 'Federal auction discovery',
     accent: '#f43f5e',
     accentDeep: '#7f1d1d',
     shortDescription: 'Search, save, compare, and monitor public GSA auction listings.',
     description:
-      'GSA Auction Finder helps buyers discover public GSA Auctions listings, search and filter by category, state, bid, deadline, agency, and nearby ZIP area, then save listings, compare options, and open the official listing to bid or buy.',
+      'USA Federal Auction Tracker helps buyers discover public GSA Auctions listings, search and filter by category, state, bid, deadline, agency, and nearby ZIP area, then save listings, compare options, and open the official listing to bid or buy.',
     icon: '/assets/gsa-auction-finder/icon-v2.png',
     screenshots: [
       '/assets/gsa-auction-finder/screenshot-1-v2.png',
@@ -142,7 +142,7 @@ export const apps: AppProject[] = [
   },
   {
     slug: 'gsa-per-diem',
-    name: 'US Per Diem',
+    name: 'US Per Diem Rates & Calculator',
     eyebrow: 'Travel rate lookup',
     accent: '#10b981',
     accentDeep: '#064e3b',
@@ -180,7 +180,7 @@ export const apps: AppProject[] = [
   },
   {
     slug: 'usajobs',
-    name: 'USAJobs',
+    name: 'USAJobs - Federal Job Tracker',
     eyebrow: 'Federal job search',
     accent: '#3b82f6',
     accentDeep: '#1e2f6b',
@@ -218,7 +218,7 @@ export const apps: AppProject[] = [
   },
   {
     slug: 'iss-tracker',
-    name: 'ISS Tracker',
+    name: 'ISS Tracker: Live Map & Passes',
     eyebrow: 'Space station tracking',
     accent: '#38bdf8',
     accentDeep: '#1e3a8a',
