@@ -1,50 +1,50 @@
 {
   "pgnify": {
     "googlePlayMinimum": 50,
-    "appStoreDownloads": 14,
-    "galaxyStoreDownloads": 13,
-    "combinedMinimum": 77,
-    "display": "77+",
-    "updatedAt": "2026-12-08"
+    "appStoreDownloads": 15,
+    "galaxyStoreDownloads": 20,
+    "combinedMinimum": 85,
+    "display": "85+",
+    "updatedAt": "2026-12-15"
   },
   "gsa-per-diem": {
     "googlePlayMinimum": 1000,
-    "appStoreDownloads": 468,
-    "galaxyStoreDownloads": 265,
-    "combinedMinimum": 1733,
+    "appStoreDownloads": 477,
+    "galaxyStoreDownloads": 266,
+    "combinedMinimum": 1743,
     "display": "1.7K+",
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-15"
   },
   "usajobs": {
     "googlePlayMinimum": 10000,
-    "appStoreDownloads": 2765,
-    "galaxyStoreDownloads": 318,
-    "combinedMinimum": 13083,
-    "display": "13K+",
-    "updatedAt": "2026-12-08"
+    "appStoreDownloads": 2873,
+    "galaxyStoreDownloads": 324,
+    "combinedMinimum": 13197,
+    "display": "13.1K+",
+    "updatedAt": "2026-12-15"
   },
   "iss-tracker": {
     "googlePlayMinimum": 10000,
-    "appStoreDownloads": 46,
-    "galaxyStoreDownloads": 2957,
-    "combinedMinimum": 13003,
+    "appStoreDownloads": 49,
+    "galaxyStoreDownloads": 2973,
+    "combinedMinimum": 13022,
     "display": "13K+",
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-15"
   },
   "nyc-government-jobs": {
     "googlePlayMinimum": 50,
-    "appStoreDownloads": 117,
-    "galaxyStoreDownloads": 206,
-    "combinedMinimum": 373,
-    "display": "373+",
-    "updatedAt": "2026-12-08"
+    "appStoreDownloads": 121,
+    "galaxyStoreDownloads": 209,
+    "combinedMinimum": 380,
+    "display": "380+",
+    "updatedAt": "2026-12-15"
   },
   "gsa-auction-finder": {
     "googlePlayMinimum": 10,
     "appStoreDownloads": 0,
-    "galaxyStoreDownloads": 7,
-    "combinedMinimum": 17,
-    "display": "17+",
-    "updatedAt": "2026-12-08"
+    "galaxyStoreDownloads": 14,
+    "combinedMinimum": 24,
+    "display": "24+",
+    "updatedAt": "2026-12-15"
   }
 }
