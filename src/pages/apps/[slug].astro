@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { apps, getAvailability, platforms } from '../../data/apps';
+import { optimized } from '../../utils/images';
 
 export function getStaticPaths() {
   return apps.map((app) => ({
@@ -21,7 +22,7 @@ const deletionHref = app.slug === 'nyc-government-jobs' ? `/apps/${app.slug}/del
     <section class="app-hero hero-surface">
       <div>
         <a class="back-link" href="/#apps">← All apps</a>
-        <img class="app-icon" src={app.icon} alt={`${app.name} icon`} width="72" height="72" />
+        <img class="app-icon" src={optimized(app.icon)} alt={`${app.name} icon`} width="72" height="72" />
         <p class="eyebrow">{app.eyebrow}</p>
         <h1>{app.name}</h1>
         <p class="detail-copy">{app.description}</p>
@@ -43,7 +44,7 @@ const deletionHref = app.slug === 'nyc-government-jobs' ? `/apps/${app.slug}/del
       </div>
       <div class="fan" aria-hidden="true">
         {app.screenshots.slice(0, 2).map((shot) => (
-          <img class="shot" src={shot} alt="" width="990" height="2151" />
+          <img class="shot" src={optimized(shot)} alt="" width="990" height="2151" />
         ))}
       </div>
     </section>
@@ -57,7 +58,7 @@ const deletionHref = app.slug === 'nyc-government-jobs' ? `/apps/${app.slug}/del
         {app.screenshots.map((shot, index) => (
           <img
             class="shot"
-            src={shot}
+            src={optimized(shot)}
             alt={`${app.name} screenshot ${index + 1}`}
             width="990"
             height="2151"

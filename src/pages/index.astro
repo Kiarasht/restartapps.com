@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { accentStyle, apps, appsByDownloads, getAvailability, platforms, totalDownloads } from '../data/apps';
+import { optimized } from '../utils/images';
 
 // The most downloaded app gets the big tile, the next two the wide tiles, and the rest follow in download order.
 const [featured, ...others] = appsByDownloads;
@@ -27,7 +28,7 @@ const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
 
     <section class="strip" aria-hidden="true">
       <div class="track">
-        {[...strip, ...strip].map((shot) => <img src={shot} alt="" width="990" height="2151" loading="lazy" />)}
+        {[...strip, ...strip].map((shot) => <img src={optimized(shot)} alt="" width="990" height="2151" decoding="async" fetchpriority="low" />)}
       </div>
     </section>
 
@@ -35,7 +36,7 @@ const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
       <a class="tile feature" href={`/apps/${featured.slug}`} style={accentStyle(featured)}>
         <div>
           <span class="tag">Most downloaded · {featured.downloads}</span>
-          <img class="app-icon" src={featured.icon} alt="" width="72" height="72" />
+          <img class="app-icon" src={optimized(featured.icon)} alt="" width="72" height="72" />
           <h2>{featured.name}</h2>
           <p>{featured.description}</p>
           <div class="stores">
@@ -44,7 +45,7 @@ const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
         </div>
         <div class="fan" aria-hidden="true">
           {featured.screenshots.slice(0, 2).map((shot) => (
-            <img class="shot" src={shot} alt="" width="990" height="2151" />
+            <img class="shot" src={optimized(shot)} alt="" width="990" height="2151" />
           ))}
         </div>
       </a>
@@ -53,7 +54,7 @@ const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
         others.map((app, index) => (
           <a class:list={['tile', { wide: index < 2 }]} href={`/apps/${app.slug}`} style={accentStyle(app)}>
             <div class="tile-head">
-              <img class="app-icon" src={app.icon} alt="" width="52" height="52" loading="lazy" />
+              <img class="app-icon" src={optimized(app.icon)} alt="" width="52" height="52" loading="lazy" />
               <span class="count">{getAvailability(app).badge}</span>
             </div>
             {/* The short name ("Pgnify", not its store subtitle) keeps every tile title on one line. */}
@@ -62,7 +63,7 @@ const strip = apps.flatMap((app) => app.screenshots.slice(0, 3));
             <p class="plat">{platforms(app)}</p>
             <div class="shots" aria-hidden="true">
               {app.screenshots.slice(0, 3).map((shot) => (
-                <img class="shot" src={shot} alt="" width="990" height="2151" loading="lazy" />
+                <img class="shot" src={optimized(shot)} alt="" width="990" height="2151" loading="lazy" />
               ))}
             </div>
           </a>
