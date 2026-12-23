@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { salsaBeat as app } from '../../../data/apps';
+
+// Salsa Beat isn't in `apps` before launch, so this page is reachable by its URL (the store
+// listings link here) but isn't linked from the home page.
+const highlights = [
+  'Add a song and see the salsa count, 1 to 8, with the 1 marked.',
+  'Dance On1 or On2, slow a song down, loop a hard part, and hear the count spoken.',
+  'Practise with timing drills, keep a daily streak, and follow the count on your watch.'
+];
+---
+
+<BaseLayout title={`${app.name} | Restart Apps`} description={app.shortDescription} app={app}>
+  <main class="main">
+    <section class="app-hero hero-surface">
+      <div>
+        <a class="back-link" href="/#apps">← All apps</a>
+        <img class="app-icon" src={app.icon} alt={`${app.name} icon`} width="72" height="72" />
+        <p class="eyebrow">{app.eyebrow}</p>
+        <h1>{app.name}</h1>
+        <p class="detail-copy">{app.description}</p>
+        <div class="facts">
+          <span class="chip">{app.status}</span>
+          <span class="chip">iPhone, Android, Apple Watch and Wear OS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">What it does</p>
+        <h2>Built for the dance floor</h2>
+      </div>
+      <ul class="feature-list">
+        {highlights.map((highlight) => <li>{highlight}</li>)}
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <p class="eyebrow">Help and policies</p>
+        <h2>Support and legal</h2>
+      </div>
+      <div class="policy-links">
+        <a class="button secondary" href={`/apps/${app.slug}/support`}>Support</a>
+        <a class="button secondary" href={`/apps/${app.slug}/privacy`}>Privacy Policy</a>
+        <a class="button secondary" href={`/apps/${app.slug}/terms`}>Terms of Use</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { salsaBeat as app } from '../../../data/apps';
+
+// Generated from Salsa-Beat app/src/commonMain/composeResources/files/legal/privacy.md, the text the
+// app shows in Settings. Change it there first, then regenerate this page so the two match.
+const effectiveDate = 'December 22, 2026';
+const contactEmail = 'support@restartapps.com';
+---
+
+<BaseLayout app={app} title={`${app.name} Privacy Policy | Restart Apps`} description={`Privacy Policy for ${app.name}.`}>
+  <main class="main">
+    <section class="section legal-page">
+      <div class="section-header page-hero hero-surface">
+        <p class="eyebrow">{app.name}</p>
+        <h1>Privacy Policy</h1>
+        <p class="legal-updated">Effective date: {effectiveDate}</p>
+      </div>
+
+      <div class="legal-content">
+        <section class="legal-block">
+          <p>Salsa Beat helps you find and follow the salsa count. This policy explains what happens to your information when you use it.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Your music stays on your device</h2>
+          <p>When you add a song, Salsa Beat copies it into the app and works out the beat and count on your phone. The audio is never uploaded, and nobody else can access it through the app.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Free songs</h2>
+          <p>When you download a free song, your phone fetches it directly from where the artist published it (Internet Archive or incompetech.com). Like any website, that site receives your IP address and the request; Salsa Beat sends it nothing else about you. Their own privacy policies apply to that request.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Microphone</h2>
+          <p>Salsa Beat uses the microphone only while you have listening switched on, in Listen or in a drill that follows a song playing near you. The sound is not recorded, saved or uploaded. You can turn microphone access off at any time in your device settings.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Song recognition</h2>
+          <p>To know which song is playing, Listen and the drills that follow a song use Apple's ShazamKit, on iPhone and on Android. While you are listening, your phone turns the last few seconds of sound into a sound fingerprint, a short summary that cannot be turned back into the recording, and sends it to Apple every few seconds. Apple replies with the song's title, artist and album cover and the position in the song. Like any online service, Apple receives your IP address with the request; Salsa Beat adds nothing else about you. Apple's privacy policy applies: apple.com/legal/privacy. Nothing is sent when you are not listening.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>What the app stores on your device</h2>
+          <p>Your songs, their beat maps and song parts, your settings (such as On1 or On2, theme and haptics), your drill scores, how many minutes you practised each day (for your streak), the last 50 songs Listen recognised and your Free or Pro status are kept on your device. You can clear the recognised songs at any time on the Songs screen. Deleting a song removes its copy and beat map. Uninstalling the app removes everything.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Dance list</h2>
+          <p>The Dance list links to songs on Spotify, Apple Music and YouTube. Tapping one opens that app or website, where its own terms and privacy policy apply. Salsa Beat sends it nothing about you.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Album covers</h2>
+          <p>Album covers are fetched from Apple's servers when they are shown. Like any website, Apple receives your IP address and the request; Salsa Beat sends it nothing else about you.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Spoken counts</h2>
+          <p>When Count aloud is on, the numbers 1 to 8 are played from recordings inside the app. If those can't be played, your device's built-in text-to-speech voice says them instead, and it is given only those numbers.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Reminders</h2>
+          <p>If you turn on the daily reminder, Salsa Beat schedules a notification on your phone for the time you choose. It is set up on your device; no server is involved. You can turn it off in Settings or in your device's notification settings.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Watches</h2>
+          <p>If you use the Apple Watch, Wear OS or Garmin companion, your phone sends the watch only the timing of the count (tempo, count number and whether it is in sync). On a Garmin watch it goes through the Garmin Connect app on your phone. No audio is sent.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Ads in the free version</h2>
+          <p>The free version shows a rewarded ad only when you choose to watch one, for example to add another song. Ads are provided by Google AdMob. When an ad is requested, Google may collect information such as your device's advertising identifier, IP address (used for approximate location), ad interactions and diagnostic data, as described in Google's privacy policy at policies.google.com/privacy.</p>
+          <p>Where the law requires it, such as in the European Economic Area, the United Kingdom and Switzerland, the app asks for your consent using Google's consent tool before ads are personalised. You can change that choice at any time under Settings → Privacy Choices. On iPhone, Salsa Beat does not ask to track you across other companies' apps and websites, so your Apple advertising identifier is not shared.</p>
+          <p>Salsa Beat Pro has no ads, and no ad requests are made while Pro is active.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Crash reports and usage counts</h2>
+          <p>To find bugs and see which features get used, Salsa Beat sends this information to Google Firebase:</p>
+          <ul><li><strong>Crash reports</strong> (Firebase Crashlytics): if the app closes unexpectedly, a log of where in the code it happened, with your device model, operating system version and memory state.</li><li><strong>Usage counts</strong> (Firebase Analytics): which screens open and which actions happen, such as adding a song or buying Pro, with general facts like a song's tempo range. They never include a song's file name or audio, and they include a title or artist only when you send a song report.</li><li><strong>Song reports</strong> (also Firebase Analytics): when you choose to report a wrong count, ask for a song's count or request a song, the app sends the title and artist (as recognised, or as you typed them), Apple's number for the song and how far into it you were. Nothing is sent unless you tap Send, and please don't type personal information.</li></ul>
+          <p>All of these use a random identifier for this installation of the app, not your name, email or advertising identifier, and none is linked to you. You can turn usage counts (with song reports) and crash reports off at any time under Settings → Privacy → Usage Analytics and Crash Reports. Google's privacy policy applies to this data: policies.google.com/privacy.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Purchases</h2>
+          <p>Subscriptions and the lifetime purchase are handled by the App Store or Google Play. Salsa Beat receives only whether Pro is active and which plan you own; it never sees your payment details.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>What the app does not collect</h2>
+          <p>Salsa Beat does not ask for an account and does not collect your name, email, contacts or precise location. It never uploads your songs or microphone audio.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Children</h2>
+          <p>Salsa Beat is not directed at children under 13, and the app does not knowingly collect information from them.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Changes</h2>
+          <p>If a future version changes what is collected, this policy will be updated first, and the date at the top will change.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Contact</h2>
+          <p>Questions about privacy: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+        </section>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

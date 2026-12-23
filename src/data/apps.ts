@@ -277,6 +277,25 @@ export const allSquare: AppProject = {
   links: []
 };
 
+/** Salsa Beat, before launch: not in `apps`, so its pages exist without a home-page card. */
+export const salsaBeat: AppProject = {
+  slug: 'salsa-beat',
+  name: 'Salsa Beat: Count the Music',
+  eyebrow: 'Salsa practice',
+  accent: '#e8453c',
+  accentDeep: '#3b0d1a',
+  shortDescription: 'Find the 1 in any salsa song and practise to the count.',
+  description:
+    'Salsa Beat listens to a song on your phone and shows the salsa count, 1 to 8, so you always know where the 1 is.',
+  icon: '/assets/salsa-beat/icon.svg',
+  screenshots: [],
+  status: 'Coming soon',
+  downloads: '0',
+  highlights: [],
+  detailHighlights: [],
+  links: []
+};
+
 export function getAppBySlug(slug: string) {
   return apps.find((app) => app.slug === slug);
 }
