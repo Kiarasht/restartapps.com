@@ -2,8 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { salsaBeat as app } from '../../../data/apps';
 
-// Generated from Salsa-Beat app/src/commonMain/composeResources/files/legal/privacy.md, the text the
-// app shows in Settings. Change it there first, then regenerate this page so the two match.
+// Generated from Salsa-Beat docs/legal/privacy.md. Change it there first, then regenerate this page
+// so the two match. The app's Settings link here.
 const effectiveDate = 'December 24, 2026';
 const contactEmail = 'support@restartapps.com';
 ---
@@ -23,48 +23,38 @@ const contactEmail = 'support@restartapps.com';
         </section>
 
         <section class="legal-block">
-          <h2>Your music stays on your device</h2>
-          <p>When you add a song, Salsa Beat copies it into the app and works out the beat and count on your phone. The audio is never uploaded, and nobody else can access it through the app.</p>
-        </section>
-
-        <section class="legal-block">
-          <h2>Free songs</h2>
-          <p>When you download a free song, your phone fetches it directly from where the artist published it (Internet Archive or incompetech.com). Like any website, that site receives your IP address and the request; Salsa Beat sends it nothing else about you. Their own privacy policies apply to that request.</p>
-        </section>
-
-        <section class="legal-block">
           <h2>Microphone</h2>
-          <p>Salsa Beat uses the microphone only while you have listening switched on, in Listen, or in Moves or a game that follows a song playing near you. The sound is not recorded, saved or uploaded. You can turn microphone access off at any time in your device settings.</p>
+          <p>Salsa Beat uses the microphone only while it is listening: in Listen, and in Moves, the games and the song of the day when they follow music playing near you. It stops when you leave the app, with one exception: while a watch with Salsa Beat is connected, Listen goes on when you lock your phone or open another app, so the watch can keep counting. It then stops within about two minutes once Salsa Beat is no longer open on the watch, and your phone shows that the microphone is in use. The sound is not recorded, saved or uploaded. You can turn microphone access off at any time in your device settings.</p>
         </section>
 
         <section class="legal-block">
           <h2>Song recognition</h2>
-          <p>To know which song is playing, Listen, and Moves and the games when they follow a song, use Apple's ShazamKit, on iPhone and on Android. While you are listening, your phone turns the last few seconds of sound into a sound fingerprint, a short summary that cannot be turned back into the recording, and sends it to Apple every few seconds. Apple replies with the song's title, artist, album, cover and kind of music and the position in the song. Like any online service, Apple receives your IP address with the request; Salsa Beat adds nothing else about you. Apple's privacy policy applies: apple.com/legal/privacy. Nothing is sent when you are not listening.</p>
+          <p>To know which song is playing, Listen, and Moves and the games when they follow a song, use Apple's ShazamKit, on iPhone and on Android. While you are listening, your phone turns the last few seconds of sound into a sound fingerprint, a short summary that cannot be turned back into the recording, and sends it to Apple every few seconds. Apple replies with the song's title, artist, album, cover and kind of music and the position in the song. Like any online service, Apple receives your IP address with the request; Salsa Beat adds nothing else about you. Apple's privacy policy applies: <a href="https://apple.com/legal/privacy">apple.com/legal/privacy</a>. Nothing is sent when you are not listening.</p>
         </section>
 
         <section class="legal-block">
           <h2>New songs and counts</h2>
-          <p>About once a day, Salsa Beat checks Google's Firebase Hosting for new songs and song counts and downloads the ones it doesn't have. Like any website, Google receives your IP address and the request, and it keeps IP addresses for a few months to detect abuse and measure usage; Salsa Beat sends it nothing else about you. Google's privacy policy applies: policies.google.com/privacy.</p>
+          <p>About once a day, Salsa Beat checks Google's Firebase Hosting for new songs and song counts and downloads the ones it doesn't have. Like any website, Google receives your IP address and the request, and it keeps IP addresses for a few months to detect abuse and measure usage; Salsa Beat sends it nothing else about you. Google's privacy policy applies: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
         </section>
 
         <section class="legal-block">
           <h2>What the app stores on your device</h2>
-          <p>Your songs, their beat maps and song parts, your settings (such as On1 or On2, theme and haptics), your game results, records and routines, how many minutes you practiced each day (for your weekly goal), the last 50 songs Listen recognized, the songs and song counts it has downloaded and your Free or Pro status are kept on your device. You can clear the recognized songs at any time on the Listen screen. Deleting a song removes its copy and beat map. Uninstalling the app removes everything.</p>
+          <p>Your settings (such as On1 or On2, theme and haptics), your game results, records and routines, how many minutes you practiced each day (for your weekly goal), the songs you saved with the heart, the last 50 songs Listen recognized and the songs and song counts it has downloaded are kept on your device. If your phone backs up its apps to Google, iCloud or a computer, they are part of that backup. You can clear the recognized songs at any time on the Listen screen. Uninstalling the app removes all of this from your phone, but not from a backup.</p>
         </section>
 
         <section class="legal-block">
           <h2>Songs in other apps</h2>
-          <p>The Songs tab links to songs on Spotify, Apple Music and YouTube. Tapping one opens that app or website, where its own terms and privacy policy apply. Salsa Beat sends it nothing about you.</p>
+          <p>The Songs tab and the songs on Listen link to Spotify, Apple Music and YouTube. Tapping one opens that app or website, where its own terms and privacy policy apply. Salsa Beat sends it nothing about you.</p>
         </section>
 
         <section class="legal-block">
           <h2>Album covers</h2>
-          <p>Album covers are fetched from Apple's servers when they are shown, and on Android so is the album's name, by the song's Apple Music number. Like any website, Apple receives your IP address and the request; Salsa Beat sends it nothing else about you.</p>
+          <p>Album covers are fetched from Apple's servers when they are shown, and so is the album's name when the recognized song came without it, by the song's Apple Music number. Like any website, Apple receives your IP address and the request; Salsa Beat sends it nothing else about you.</p>
         </section>
 
         <section class="legal-block">
           <h2>Spoken counts</h2>
-          <p>When Count aloud is on, the numbers 1 to 8 are played from recordings inside the app. If those can't be played, your device's built-in text-to-speech voice says them instead, and it is given only those numbers.</p>
+          <p>When Count aloud is on, the numbers 1 to 8 are played from sound files inside the app, made with a computer voice. If those can't be played, your device's built-in text-to-speech voice says them instead, and it is given only those numbers.</p>
         </section>
 
         <section class="legal-block">
@@ -74,31 +64,37 @@ const contactEmail = 'support@restartapps.com';
 
         <section class="legal-block">
           <h2>Watches</h2>
-          <p>If you use the Apple Watch, Wear OS or Garmin companion, your phone sends the watch only the timing of the count (tempo, count number and whether it is in sync). On a Garmin watch it goes through the Garmin Connect app on your phone. No audio is sent.</p>
+          <p>If you use the Apple Watch, Wear OS or Garmin companion, your phone sends the watch only the timing of the count (tempo, count number and whether it is in sync) and your On1 or On2, vibration and timing settings. On a Garmin watch it goes through the Garmin Connect app on your phone. No audio is sent.</p>
+          <p>On the Apple Watch, the count runs as a dance workout if you allow it. The watch then reads your heart rate and the calories you burn to show them while you dance, and saves the workout to Apple Health. Salsa Beat keeps this on the watch and in your Health data: it is not sent to us or anyone else and never used for ads. You can change this at any time in the Health settings of your watch or iPhone.</p>
         </section>
 
         <section class="legal-block">
-          <h2>Ads in the free version</h2>
-          <p>The free version shows a rewarded ad only when you choose to watch one, for example to add another song. Ads are provided by Google AdMob. When an ad is requested, Google may collect information such as your device's advertising identifier, IP address (used for approximate location), ad interactions and diagnostic data, as described in Google's privacy policy at policies.google.com/privacy.</p>
-          <p>Where the law requires it, such as in the European Economic Area, the United Kingdom and Switzerland, the app asks for your consent using Google's consent tool before ads are personalised. You can change that choice at any time under Settings → Privacy Choices. On iPhone, Salsa Beat does not ask to track you across other companies' apps and websites, so your Apple advertising identifier is not shared.</p>
-          <p>Salsa Beat Pro has no ads, and no ad requests are made while Pro is active.</p>
+          <h2>Ads</h2>
+          <p>Salsa Beat is free and shows one ad when you open it, though not every time. Ads are provided by Google AdMob. Google's ad software starts only once you have opened the app a few times. From then on it may collect information such as your device's advertising identifier, IP address (used for approximate location), ad interactions and diagnostic data, as described in Google's privacy policy at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+          <p>Where the law requires it, such as in the European Economic Area, the United Kingdom and Switzerland, the app asks for your consent using Google's consent tool before any ad is requested. You can change that choice at any time under Settings → Privacy Choices. On iPhone, Salsa Beat does not ask to track you across other companies' apps and websites, so your Apple advertising identifier is not shared.</p>
         </section>
 
         <section class="legal-block">
           <h2>Crash reports and usage counts</h2>
-          <p>To find bugs and see which features get used, Salsa Beat sends this information to Google Firebase:</p>
-          <ul><li><strong>Crash reports</strong> (Firebase Crashlytics): if the app closes unexpectedly, a log of where in the code it happened, with your device model, operating system version and memory state.</li><li><strong>Usage counts</strong> (Firebase Analytics): which screens open and which actions happen, such as adding a song or buying Pro, with general facts like a song's tempo range. They never include a song's file name or audio, and they include a title or artist only when you send a song report.</li><li><strong>Song reports</strong> (also Firebase Analytics): when you choose to report a wrong count or song, ask for a song's count or request a song, the app sends the title and artist (as recognized, or as you typed them), Apple's number for the song and how far into it you were. Nothing is sent unless you tap Send, and please don't type personal information.</li></ul>
-          <p>All of these use a random identifier for this installation of the app, not your name, email or advertising identifier, and none is linked to you. You can turn usage counts (with song reports) and crash reports off at any time under Settings → Privacy → Usage Analytics and Crash Reports. Google's privacy policy applies to this data: policies.google.com/privacy.</p>
-        </section>
-
-        <section class="legal-block">
-          <h2>Purchases</h2>
-          <p>Subscriptions and the lifetime purchase are handled by the App Store or Google Play. Salsa Beat receives only whether Pro is active and which plan you own; it never sees your payment details.</p>
+          <p>To find bugs and see which features get used, Salsa Beat can send this information to Google Firebase. In the European Economic Area, the United Kingdom and Switzerland it asks you first, and sends nothing unless you say yes:</p>
+          <ul><li><strong>Crash reports</strong> (Firebase Crashlytics): if the app closes unexpectedly, a log of where in the code it happened, with your device model, operating system version, memory state and the last screens you opened.</li><li><strong>Usage counts</strong> (Firebase Analytics): which screens open and which actions happen, such as starting a game. They never include audio, and they include a title or artist only when you send a song report.</li><li><strong>Song reports</strong> (also Firebase Analytics): when you choose to report a wrong count or song, ask for a song's count or request a song, the app sends the title and artist (as recognized, or as you typed them), Apple's number for the song and how far into it you were. Nothing is sent unless you tap Send, and please don't type personal information.</li></ul>
+          <p>All of these use a random identifier for this installation of the app, not your name, email or advertising identifier, and we can't tell from it who you are. You can turn usage counts (with song reports) and crash reports off at any time under Settings → Privacy → Usage Analytics and Crash Reports. Google's privacy policy applies to this data: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
         </section>
 
         <section class="legal-block">
           <h2>What the app does not collect</h2>
-          <p>Salsa Beat does not ask for an account and does not collect your name, email, contacts or precise location. It never uploads your songs or microphone audio.</p>
+          <p>Salsa Beat does not ask for an account and does not collect your name, email, contacts or precise location. It never uploads microphone audio.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>Who we are and your rights</h2>
+          <p>Salsa Beat is made by Restart Apps. You can reach us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. In the European Economic Area, the United Kingdom and Switzerland we use usage counts, song reports and crash reports only with your consent; elsewhere we use them because we have a legitimate interest in fixing and improving the app. Google processes them for us and may do so outside your country. Crash reports are kept for 90 days and usage counts for up to 14 months. The data is encrypted on its way.</p>
+          <p>Depending on where you live, you can ask to see, correct, delete or receive your data, object to its use, withdraw your consent, and complain to your data protection authority. In some US states you can also opt out of the sale or sharing of data for ads. Write to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. We have no account for you, so we may not be able to find data that belongs to you.</p>
+        </section>
+
+        <section class="legal-block">
+          <h2>When you write to us</h2>
+          <p>Send Feedback in Settings opens an email in your own mail app. It ends with a line naming the app's version, your phone's model and its system, which you can delete. We use your message and address only to answer you and improve the app.</p>
         </section>
 
         <section class="legal-block">
