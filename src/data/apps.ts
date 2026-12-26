@@ -284,7 +284,7 @@ export const salsaBeat: AppProject = {
   eyebrow: 'Salsa practice',
   accent: '#e8453c',
   accentDeep: '#3b0d1a',
-  shortDescription: 'Find the 1 in salsa songs and dance on time.',
+  shortDescription: 'Find the 1 in salsa songs, learn steps in 3D and train your ear with games.',
   description:
     'Salsa Beat listens to the salsa music around you and shows the count, 1 to 8, so you always know where the 1 is.',
   icon: '/assets/salsa-beat/icon.svg',
