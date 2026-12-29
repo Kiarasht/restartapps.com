@@ -1,50 +1,50 @@
 {
   "pgnify": {
     "googlePlayMinimum": 50,
-    "appStoreDownloads": 16,
-    "galaxyStoreDownloads": 23,
-    "combinedMinimum": 89,
-    "display": "89+",
-    "updatedAt": "2026-12-22"
+    "appStoreDownloads": 17,
+    "galaxyStoreDownloads": 30,
+    "combinedMinimum": 97,
+    "display": "97+",
+    "updatedAt": "2026-12-29"
   },
   "gsa-per-diem": {
     "googlePlayMinimum": 1000,
-    "appStoreDownloads": 495,
-    "galaxyStoreDownloads": 267,
-    "combinedMinimum": 1762,
+    "appStoreDownloads": 505,
+    "galaxyStoreDownloads": 268,
+    "combinedMinimum": 1773,
     "display": "1.7K+",
-    "updatedAt": "2026-12-22"
+    "updatedAt": "2026-12-29"
   },
   "usajobs": {
     "googlePlayMinimum": 10000,
-    "appStoreDownloads": 2970,
-    "galaxyStoreDownloads": 332,
-    "combinedMinimum": 13302,
+    "appStoreDownloads": 3048,
+    "galaxyStoreDownloads": 339,
+    "combinedMinimum": 13387,
     "display": "13.3K+",
-    "updatedAt": "2026-12-22"
+    "updatedAt": "2026-12-29"
   },
   "iss-tracker": {
     "googlePlayMinimum": 10000,
-    "appStoreDownloads": 50,
-    "galaxyStoreDownloads": 2987,
-    "combinedMinimum": 13037,
+    "appStoreDownloads": 53,
+    "galaxyStoreDownloads": 3002,
+    "combinedMinimum": 13055,
     "display": "13K+",
-    "updatedAt": "2026-12-22"
+    "updatedAt": "2026-12-29"
   },
   "nyc-government-jobs": {
     "googlePlayMinimum": 50,
-    "appStoreDownloads": 126,
-    "galaxyStoreDownloads": 212,
-    "combinedMinimum": 388,
-    "display": "388+",
-    "updatedAt": "2026-12-22"
+    "appStoreDownloads": 132,
+    "galaxyStoreDownloads": 215,
+    "combinedMinimum": 397,
+    "display": "397+",
+    "updatedAt": "2026-12-29"
   },
   "gsa-auction-finder": {
     "googlePlayMinimum": 10,
-    "appStoreDownloads": 2,
+    "appStoreDownloads": 5,
     "galaxyStoreDownloads": 16,
-    "combinedMinimum": 28,
-    "display": "28+",
-    "updatedAt": "2026-12-22"
+    "combinedMinimum": 31,
+    "display": "31+",
+    "updatedAt": "2026-12-29"
   }
 }
